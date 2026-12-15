@@ -331,17 +331,6 @@ function applyVisualEditor(event) {
 function wireUi() {
   wireEditor("network-editor", "network-highlight", "network-error");
   wireEditor("manifest-editor", "manifest-highlight", "manifest-error");
-  $("#sample-scan").addEventListener("click", async () => {
-    showProgress("owned fixture: Lumen & Loam Studio");
-    try {
-      const response = await fetch("/api/sample-scan", { method: "POST" });
-      const result = await response.json();
-      if (!result.ok) throw new Error(result.error || "Sample scan failed");
-      renderWorkbench(result);
-    } catch (error) {
-      showScanError(error.message);
-    }
-  });
   $("#scan-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const url = $("#scan-url").value.trim();
@@ -402,11 +391,9 @@ function wireCommandPalette() {
   let selected = 0;
   const commands = [
     { label: "Focus website URL input", hint: "scan", run: () => { location.hash = "#top"; $("#scan-url").focus(); } },
-    { label: "Load owned sample business scan", hint: "instant demo", run: () => $("#sample-scan").click() },
     { label: "Validate manifest and network", hint: "runtime checks", run: () => { document.querySelector('[data-tab="runtime"]')?.click(); $("#validate-button").click(); } },
     { label: "Download artifact bundle JSON", hint: "export", run: () => $("#export-bundle").click() },
     { label: "Copy network JSON", hint: "clipboard", run: () => document.querySelector('[data-copy="network-editor"]')?.click() },
-    { label: "Open local federation mission control", hint: "four origins", run: () => window.open("http://127.0.0.1:8080/", "_blank", "noreferrer") },
     { label: "Jump to interactive evidence map", hint: "scanner transparency", run: () => { document.querySelector('[data-tab="capabilities"]')?.click(); $("#evidence-tree")?.scrollIntoView({ behavior: "smooth", block: "center" }); } },
     { label: "Jump to Agent Passport", hint: "identity and permissions", run: () => { document.querySelector('[data-tab="passport"]')?.click(); $("#passport")?.scrollIntoView({ behavior: "smooth", block: "center" }); } },
   ];

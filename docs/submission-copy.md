@@ -22,7 +22,7 @@ The included public federation proof shows why this matters: independent bakery,
 - **Evidence over hallucination:** capabilities are tagged as observed, inferred, unsupported, or requiring human configuration, with extracted DOM evidence available for inspection.
 - **Real permission boundary demo:** bakery/hotel/event quote reads federate after consent, while reservation writes execute only after human confirmation on the owning origin and produce an audit receipt with a payload hash.
 - **Signed Agent Passport:** generated passports include ECDSA P-256 artifact-integrity proofs and browser-visible verification badges. This is experimental self-attestation, not a trust-root claim.
-- **Custom visual system:** generated 3D product/business artwork with GPU-encoded motion loops across the product, mission-control, sample, and independent demo websites.
+- **Classic minimal product interface:** the scanner workbench uses a neutral editorial visual system focused on evidence, artifacts, validation, and export rather than decorative demo chrome.
 - **Zero-key deterministic demo:** judges can run the federated proof without sharing an LLM key, while BYOK remains available.
 - **Open web native:** agents execute in the browser using ordinary web technology rather than a closed server-side orchestration silo.
 
@@ -40,7 +40,7 @@ These are Cloudflare quick tunnels tied to the active demo session. They prove r
 
 ## Demo flow for the two-minute video
 
-1. Show the landing page and load the owned sample business scan.
+1. Show the classic minimal landing page and scan a suitable public website.
 2. Open the interactive evidence map and highlight the evidence behind a capability.
 3. Show network JSON, manifest, validation pass, signed passport badge, and export.
 4. Switch to public Weekend Mission Control.

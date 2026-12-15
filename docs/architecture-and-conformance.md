@@ -88,7 +88,7 @@ The repository currently has a real multi-origin public proof served through Clo
 
 These are distinct HTTPS origins and the federated mission was verified end to end across them. They are session-bound temporary tunnels, not final production hosting; replace them with durable origins before submission.
 
-Polish added after the first public proof: custom generated 3D artwork, GPU-encoded motion loops (NVENC H.264), improved owned-sample layout, business-specific hero media, and correct video MIME serving.
+Polish added after the first public proof: the product platform now uses a classic minimal neutral interface without decorative 3D homepage media or demo-showcase clutter. Demo-site artwork remains confined to the separate federation proof origins.
 
 Recent validation evidence:
 

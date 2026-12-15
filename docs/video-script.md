@@ -15,14 +15,14 @@ Target length: **105–115 seconds**. Record a real human voiceover and real scr
 
 ### 0:00–0:12 — Problem and claim
 
-**Visual:** Product landing page; slowly scroll once through the hero.
+**Visual:** Classic product landing page; slowly scroll once through the hero.
 
 **Voiceover:**
 “Most websites already know what they offer — menus, rooms, events, forms, prices, and policies — but independent agents cannot safely discover or use those capabilities. Agentic Web in a Box turns an ordinary website into a permissioned, agent-ready service in minutes.”
 
 ### 0:12–0:32 — Scan and evidence
 
-**Visual:** Click **Load owned sample business scan**. Open the capability/evidence panel. Click one evidence-highlight button so the tree visibly reacts.
+**Visual:** Scan a suitable public website or fixture. Open the capability/evidence panel. Click one evidence-highlight button so the tree visibly reacts.
 
 **Voiceover:**
 “The scanner does not magically claim compatibility. It builds an evidence map from real page elements, separates observed and inferred capabilities, and keeps untrusted website text isolated as data.”
@@ -67,7 +67,7 @@ Suggested query:
 
 ## Capture checklist
 
-- [ ] Show owned sample scan, not a third-party trademarked scan, in final video.
+- [ ] Prefer an owned or explicitly authorized scan target in the final video.
 - [ ] Show command palette only if time remains; it is supporting polish, not required narrative.
 - [ ] Show at least one raw JSON editor and one validation pass.
 - [ ] Show all three consent cards.

@@ -10,7 +10,6 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <div class="cursor-glow" aria-hidden="true"></div>
   <div class="shell">
     <nav class="topbar" aria-label="Product navigation">
       <a class="brand" href="#top" aria-label="Agentic Web in a Box home">
@@ -21,7 +20,6 @@
         <a href="#scanner">Scanner</a>
         <a href="#workbench">Workbench</a>
         <a href="#passport">Passport</a>
-        <a href="#demo">Live federation</a>
         <a href="#publish">Publish</a>
       </div>
       <span class="spec-pill">MVP Profile 0.3</span>
@@ -41,43 +39,10 @@
           <div class="scan-options">
             <label><input id="crawl-toggle" type="checkbox" checked> shallow same-origin capability crawl</label>
             <span>SSRF-safe · read-only · prompt-injection isolated</span>
-            <button id="sample-scan" class="sample-scan-button" type="button">Load owned sample business scan</button>
           </div>
         </form>
-        <div class="hero-actions">
-          <a class="secondary-action" href="#demo">Watch three independent sites cooperate</a>
-          <a class="text-action" href="#publish">Skip to export</a>
-        </div>
-      </div>
-      <div class="hero-visual" data-tilt aria-label="Animated agentic website pipeline diagram">
-        <div class="aurora aurora-one"></div>
-        <div class="aurora aurora-two"></div>
-        <div class="orbit-ring ring-one"></div>
-        <div class="orbit-ring ring-two"></div>
-        <div class="orbit-ring ring-three"></div>
-        <video class="hero-cube" autoplay muted loop playsinline preload="metadata" poster="assets/agentic-cube.webp" width="640" height="640" aria-hidden="true"><source src="assets/agentic-cube-loop.mp4" type="video/mp4"></video>
-        <img class="core-logo" src="logo.svg" alt="" width="96" height="96">
-        <div class="scan-beam"></div>
-        <div class="floating-chip chip-site"><span>ordinary website</span><strong>HTML · forms · catalog</strong></div>
-        <div class="floating-chip chip-scan"><span>intelligence</span><strong>evidence + risk map</strong></div>
-        <div class="floating-chip chip-network"><span>agent network</span><strong>manifest · runtime · passport</strong></div>
-        <div class="signal-node node-a"></div>
-        <div class="signal-node node-b"></div>
-        <div class="signal-node node-c"></div>
-        <div class="hero-terminal" aria-hidden="true">
-          <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
-          <code>scan → validate → publish</code>
-          <small>0 keys required for the federation proof</small>
-        </div>
       </div>
     </header>
-
-    <section class="metrics" aria-label="Platform capabilities">
-      <article><strong>3</strong><span>conforming public artifacts</span></article>
-      <article><strong>0</strong><span>server-side agent runtime required</span></article>
-      <article><strong>4</strong><span>independent demo origins</span></article>
-      <article><strong>100%</strong><span>deny-by-default private context</span></article>
-    </section>
 
     <main>
       <section id="scanner" class="section-grid">
@@ -177,36 +142,9 @@
         </div>
       </section>
 
-      <section id="demo" class="demo-section">
-        <div class="demo-copy">
-          <p class="eyebrow">03 · Federation proof</p>
-          <h2>Three ordinary businesses. One complex user goal.</h2>
-          <p>A mission-control agentic website coordinates independent bakery, hotel, and event websites on separate origins. Each peer runs locally in the caller browser only after explicit permission. Public reads are shared; reservation writes stay on their owning origin.</p>
-        </div>
-        <div class="federation-map" aria-label="Federated demo architecture">
-          <div class="node hub-node"><span>Mission control</span><strong>weekend concierge</strong></div>
-          <div class="node"><span>Bakery</span><strong>breakfast preorder</strong></div>
-          <div class="node"><span>Hotel</span><strong>stay quote</strong></div>
-          <div class="node"><span>Events</span><strong>ticket quote</strong></div>
-        </div>
-        <div class="live-demo-strip" aria-label="Public demo links">
-          <a href="https://florida-removing-fat-roughly.trycloudflare.com/" target="_blank" rel="noreferrer"><strong>Mission control</strong><span>public coordinator origin</span></a>
-          <a href="https://combined-long-sensors-cup.trycloudflare.com/" target="_blank" rel="noreferrer"><strong>Bakery</strong><span>independent write origin</span></a>
-          <a href="https://challenge-tune-breath-olympics.trycloudflare.com/" target="_blank" rel="noreferrer"><strong>Hotel</strong><span>independent write origin</span></a>
-          <a href="https://assignments-hosted-drunk-clause.trycloudflare.com/" target="_blank" rel="noreferrer"><strong>Events</strong><span>independent write origin</span></a>
-        </div>
-        <p class="demo-note">Current public demo is served through session-bound Cloudflare quick tunnels; production deployment should replace them with durable HTTPS origins.</p>
-        <div class="demo-instructions">
-          <h3>Run the local federation</h3>
-          <code>node tools/start-demo.mjs</code>
-          <p>Open <strong>http://127.0.0.1:8080/</strong> and ask:</p>
-          <blockquote>Plan a two-person weekend on 2027-03-20: bakery breakfast, one hotel night, and an event. Keep the visible total under $300 and explain each site's explicit permission boundary.</blockquote>
-        </div>
-      </section>
-
       <section id="publish" class="publish-section">
         <div>
-          <p class="eyebrow">04 · Publish</p>
+          <p class="eyebrow">03 · Publish</p>
           <h2>Export infrastructure, not screenshots.</h2>
           <p>Generated output includes the public manifest, resolved network JSON, peer link map, discovery metadata, Agent Passport, browser runtime, interface, action bridge, and scan evidence. Production publication still requires HTTPS, CORS on public artifacts, owner review, and real write adapters.</p>
         </div>
@@ -220,7 +158,7 @@
   </div>
   <div class="command-palette" id="command-palette" hidden>
     <div class="command-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
-      <div class="command-input-row"><span>⌘K</span><input id="command-input" type="search" placeholder="Scan, validate, export, open federation…" autocomplete="off"></div>
+      <div class="command-input-row"><span>Ctrl/⌘K</span><input id="command-input" type="search" placeholder="Scan, validate, export…" autocomplete="off"></div>
       <div id="command-list" class="command-list" role="listbox"></div>
       <p class="command-hint">Enter runs · Esc closes · ↑ ↓ moves</p>
     </div>
