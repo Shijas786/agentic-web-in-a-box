@@ -231,6 +231,7 @@ function renderWorkbench(result) {
   state.networkName = result.networkName;
   state.validation = result.validation;
   $("#workbench").classList.remove("hidden");
+  $$(".nav-scan-dependent").forEach((item) => item.classList.remove("hidden"));
   renderScanSummary(result.scan, result.elapsedMs);
   renderEvidenceTree(result.scan);
   $("#capability-grid").innerHTML = (result.scan.capabilities || []).map(capabilityCard).join("") || `<div class="empty-state"><strong>No capability candidates found</strong><span>The scan still generated a read-only facts agent.</span></div>`;
@@ -253,6 +254,13 @@ function renderWorkbench(result) {
   $("#export-bundle").disabled = false;
   $("#export-status").textContent = "Artifact bundle ready. Runtime is included by the CLI exporter.";
   $("#workbench").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function loadSampleScan() {
+  const response = await fetch("/api/sample-scan", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw new Error(result.error || `Sample scan failed with HTTP ${response.status}`);
+  return result;
 }
 
 async function scanUrl(url, crawl) {
@@ -298,6 +306,27 @@ function download(filename, text, type = "application/json") {
   URL.revokeObjectURL(url);
 }
 
+async function rebundleCurrentArtifacts() {
+  const network = JSON.parse($("#network-editor").value);
+  const manifest = JSON.parse($("#manifest-editor").value);
+  // Canonicalize before signing/exporting so passport byte hashes match the exact
+  // artifact bytes the user downloads.
+  setEditor("network-editor", "network-highlight", `${JSON.stringify(network, null, 2)}\n`);
+  setEditor("manifest-editor", "manifest-highlight", `${JSON.stringify(manifest, null, 2)}\n`);
+  const response = await fetch("/api/rebundle", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ scan: state.scan, network, manifest, networkName: state.networkName }),
+  });
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw new Error(result.error || `Artifact regeneration failed with HTTP ${response.status}`);
+  state.artifacts = { ...state.artifacts, ...result.artifacts };
+  const passport = JSON.parse(state.artifacts["agent-passport.json"]);
+  renderPassport(passport);
+  renderPassportProofBadge(passport);
+  return state.artifacts;
+}
+
 function applyVisualEditor(event) {
   event.preventDefault();
   try {
@@ -319,7 +348,10 @@ function applyVisualEditor(event) {
     network.tools[0].instructions = $("#edit-instructions").value;
     const sample = $("#edit-sample-query").value.trim();
     if (sample) network.metadata.sample_queries = [sample];
-    if (manifest.networks?.[0]) manifest.networks[0].description = network.metadata.description;
+    if (manifest.networks?.[0]) {
+      manifest.networks[0].description = network.metadata.description;
+      if (sample) manifest.networks[0].sample_queries = [sample];
+    }
     setEditor("network-editor", "network-highlight", `${JSON.stringify(network, null, 2)}\n`);
     setEditor("manifest-editor", "manifest-highlight", `${JSON.stringify(manifest, null, 2)}\n`);
     validateCurrent();
@@ -338,6 +370,14 @@ function wireUi() {
     try {
       const result = await scanUrl(url, $("#crawl-toggle").checked);
       renderWorkbench(result);
+    } catch (error) {
+      showScanError(error.message);
+    }
+  });
+  $("#sample-scan")?.addEventListener("click", async () => {
+    showProgress("owned sample business fixture");
+    try {
+      renderWorkbench(await loadSampleScan());
     } catch (error) {
       showScanError(error.message);
     }
@@ -368,18 +408,25 @@ function wireUi() {
       else download("agent-manifest.json", $("#manifest-editor").value);
     });
   }
-  $("#export-bundle").addEventListener("click", () => {
+  $("#export-bundle").addEventListener("click", async () => {
     if (!state.artifacts) return;
-    const artifacts = { ...state.artifacts };
-    artifacts[`${state.networkName}.network.json`] = $("#network-editor").value;
-    artifacts["agent-manifest.json"] = $("#manifest-editor").value;
-    download("agentic-web-bundle.json", JSON.stringify({
-      format: "agentic-web-in-a-box-bundle/0.1",
-      note: "Use the CLI exporter for a filesystem bundle including the browser runtime.",
-      networkName: state.networkName,
-      artifacts,
-      scan: state.scan,
-    }, null, 2));
+    try {
+      $("#export-status").textContent = "Regenerating passport and discovery metadata…";
+      const regenerated = await rebundleCurrentArtifacts();
+      const artifacts = { ...regenerated };
+      artifacts[`${state.networkName}.network.json`] = $("#network-editor").value;
+      artifacts["agent-manifest.json"] = $("#manifest-editor").value;
+      download("agentic-web-bundle.json", JSON.stringify({
+        format: "agentic-web-in-a-box-bundle/0.1",
+        note: "Browser export contains editable artifact JSON. Use the CLI exporter for a runnable filesystem bundle including the browser runtime.",
+        networkName: state.networkName,
+        artifacts,
+        scan: state.scan,
+      }, null, 2));
+      $("#export-status").textContent = "Artifact bundle exported with regenerated passport integrity.";
+    } catch (error) {
+      $("#export-status").textContent = error.message;
+    }
   });
 }
 

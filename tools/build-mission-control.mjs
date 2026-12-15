@@ -25,6 +25,7 @@ function network() {
       generator: "agentic-web-in-a-box/0.1.0",
       demo: "four-origin permissioned federation",
     },
+    cruse: true,
     llm_config: {},
     max_steps: 18,
     max_execution_seconds: 90,

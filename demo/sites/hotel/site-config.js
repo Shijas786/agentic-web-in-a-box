@@ -67,5 +67,5 @@ export const SITE = {
       ]
     }
   ],
-  "origin": "https://challenge-tune-breath-olympics.trycloudflare.com"
+  "origin": "http://127.0.0.2:8082"
 };

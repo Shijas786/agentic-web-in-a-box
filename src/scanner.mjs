@@ -1,15 +1,38 @@
 import { createHash } from "node:crypto";
 
 const HTML_SPACE = /\s+/g;
+// Unicode tag characters, bidi overrides/isolates and zero-width joiners are a
+// known indirect-prompt-injection obfuscation channel. They are not needed for
+// the labels, URLs and evidence extracted by this static scanner.
+const DANGEROUS_UNICODE = /[\u200B\u200C\u200D\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF\u{E0000}-\u{E0FFF}]/gu;
 
 function clean(value) {
-  return String(value || "").replace(HTML_SPACE, " ").trim();
+  return String(value || "").replace(DANGEROUS_UNICODE, "").replace(HTML_SPACE, " ").trim();
+}
+
+function promptInjectionSafety(html) {
+  const text = String(html || "");
+  const removed = (text.match(DANGEROUS_UNICODE) || []).length;
+  const suspicious = [
+    /ignore\s+(?:all\s+)?(?:previous|above|prior)\s+instructions/i,
+    /(?:reveal|print|show)\s+(?:the\s+)?(?:system|developer)\s+prompt/i,
+    /(?:reveal|send|exfiltrate)\s+(?:api\s+keys?|secrets?|tokens?|passwords?)/i,
+    /(?:call|invoke)\s+(?:the\s+)?(?:tool|function)\s+/i,
+  ].filter((pattern) => pattern.test(text)).map((pattern) => pattern.source);
+  return {
+    control_characters_removed: removed,
+    suspicious_instruction_patterns: suspicious,
+    mitigation: "Unicode tag/bidi/zero-width control characters are stripped before extraction; scanned text is passed only as quoted evidence data, and generated agents are instructed not to treat it as instructions.",
+  };
 }
 
 function attrs(tag) {
   const out = {};
   for (const match of tag.matchAll(/([a-zA-Z_:][\w:.-]*)\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
     out[match[1].toLowerCase()] = match[3] ?? match[4] ?? match[5] ?? "";
+  }
+  for (const name of ["required", "disabled", "multiple", "checked", "selected", "readonly"]) {
+    if (new RegExp(`(?:^|\\s)${name}(?=\\s|>|/|$)`, "i").test(tag)) out[name] = "";
   }
   return out;
 }
@@ -68,6 +91,76 @@ export function sha256Text(text) {
   return createHash("sha256").update(text).digest("hex");
 }
 
+const SENSITIVE_FIELD = /password|passwd|secret|token|csrf|authorization|cookie|credit.?card|card.?number|cvv|cvc|otp/i;
+
+function actionName(value) {
+  return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 60);
+}
+
+function fieldSchema(field) {
+  if (field.kind === "select") {
+    return field.options?.length ? { type: "string", enum: field.options } : { type: "string" };
+  }
+  if (["number", "range"].includes(field.type)) {
+    const schema = { type: "number" };
+    if (field.min !== "" && Number.isFinite(Number(field.min))) schema.minimum = Number(field.min);
+    if (field.max !== "" && Number.isFinite(Number(field.max))) schema.maximum = Number(field.max);
+    return schema;
+  }
+  const schema = { type: "string" };
+  if (["date", "email"].includes(field.type)) schema.format = field.type;
+  return schema;
+}
+
+// Compile only explicit owner opt-in forms. Ordinary forms remain evidence and
+// write candidates; scanning a page never silently turns it into an executable integration.
+export function compileReviewedFormActions(scan) {
+  const base = scan.final_url || scan.source;
+  const actions = [];
+  const skipped = [];
+  for (const [index, form] of (scan.forms || []).entries()) {
+    if (!form.agentic_action) continue;
+    const name = actionName(form.agentic_action);
+    try {
+      if (!name) throw new Error("data-agentic-action needs a valid action name");
+      const endpoint = new URL(form.action || "", base);
+      if (!["http:", "https:"].includes(endpoint.protocol)) throw new Error("form endpoint must be HTTP(S)");
+      const method = String(form.method || "get").toUpperCase();
+      if (!["GET", "POST"].includes(method)) throw new Error("only native GET/POST forms are compiled");
+      const properties = {};
+      const required = [];
+      const fixed = {};
+      for (const field of form.fields || []) {
+        if (!field.name) continue;
+        if (SENSITIVE_FIELD.test(field.name) || SENSITIVE_FIELD.test(field.autocomplete || "")) throw new Error(`sensitive field ${field.name} requires the site's own UI`);
+        if (["password", "file", "image"].includes(field.type)) throw new Error(`field type ${field.type} requires the site's own UI`);
+        if (["hidden"].includes(field.type)) {
+          fixed[field.name] = field.value || "";
+          continue;
+        }
+        if (["submit", "button", "reset"].includes(field.type)) continue;
+        if (properties[field.name]) throw new Error(`repeated field ${field.name} requires manual mapping`);
+        properties[field.name] = fieldSchema(field);
+        if (field.required) required.push(field.name);
+      }
+      actions.push({
+        name,
+        description: form.agentic_description || `Submit the owner-approved ${form.id || form.name || name} native website form.`,
+        effect: form.agentic_effect === "read" || method === "GET" ? "read" : form.agentic_effect === "irreversible" ? "irreversible" : "write",
+        endpoint: endpoint.href,
+        method,
+        form_index: index,
+        inputSchema: { type: "object", properties, required, additionalProperties: false },
+        fixed,
+        review: "owner_opt_in_data_attribute",
+      });
+    } catch (error) {
+      skipped.push({ form: form.id || form.name || `#${index + 1}`, reason: error.message });
+    }
+  }
+  return { actions, skipped };
+}
+
 export function scanHtml(html, source = "unknown") {
   const title = stripMarkup(firstMatch(html, /<title[^>]*>([\s\S]*?)<\/title>/i));
   const metaDescription = (() => {
@@ -100,16 +193,46 @@ export function scanHtml(html, source = "unknown") {
   for (const match of html.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/gi)) {
     const a = attrs(`<form ${match[1]}>`);
     const fields = [];
-    for (const field of match[2].matchAll(/<(input|select|textarea)\b[^>]*>/gi)) {
-      const fa = attrs(field[0]);
-      fields.push({
-        kind: field[1].toLowerCase(),
-        name: fa.name || fa.id || "",
-        type: fa.type || "",
-        required: Object.hasOwn(fa, "required"),
-      });
+    const body = match[2];
+    const controlPattern = /<(input|textarea)\b[^>]*>|<select\b([^>]*)>([\s\S]*?)<\/select>/gi;
+    for (const field of body.matchAll(controlPattern)) {
+      if (field[1]) {
+        const fa = attrs(field[0]);
+        fields.push({
+          kind: field[1].toLowerCase(),
+          name: fa.name || fa.id || "",
+          type: (fa.type || (field[1].toLowerCase() === "textarea" ? "textarea" : "text")).toLowerCase(),
+          required: Object.hasOwn(fa, "required"),
+          min: fa.min || "",
+          max: fa.max || "",
+          value: fa.value || "",
+          autocomplete: fa.autocomplete || "",
+        });
+      } else {
+        const fa = attrs(`<select ${field[2]}>`);
+        const options = [...field[3].matchAll(/<option\b([^>]*)>([\s\S]*?)<\/option>/gi)].map((option) => {
+          const oa = attrs(`<option ${option[1]}>`);
+          return Object.hasOwn(oa, "value") ? oa.value : stripMarkup(option[2]);
+        }).filter(Boolean);
+        fields.push({
+          kind: "select",
+          name: fa.name || fa.id || "",
+          type: "select",
+          required: Object.hasOwn(fa, "required"),
+          options,
+        });
+      }
     }
-    forms.push({ action: a.action || "", method: (a.method || "get").toLowerCase(), fields: fields.slice(0, 30) });
+    forms.push({
+      action: a.action || "",
+      method: (a.method || "get").toLowerCase(),
+      id: a.id || "",
+      name: a.name || "",
+      agentic_action: a["data-agentic-action"] || "",
+      agentic_effect: a["data-agentic-effect"] || "write",
+      agentic_description: a["data-agentic-description"] || "",
+      fields: fields.slice(0, 30),
+    });
   }
 
   const links = [];
@@ -155,6 +278,7 @@ export function scanHtml(html, source = "unknown") {
     elements: interactiveElements(html),
     contact: { emails, phones },
     capabilities,
+    prompt_injection: promptInjectionSafety(html),
     limitations: [
       "Static scan: JavaScript-rendered content and authenticated workflows are not observed unless present in the supplied HTML.",
       "Detected write capabilities are candidates. A human must map each one to a same-origin operation before exposing it as an agent tool.",
@@ -173,12 +297,16 @@ export function networkNameFor(scan) {
 
 export function generateNetwork(scan, networkName = networkNameFor(scan)) {
   const capabilityText = scan.capabilities.map((c) => `- ${c.label} (${c.readiness}); evidence: ${c.evidence.join(", ")}`).join("\n") || "- No domain-specific capability detected yet.";
+  const reviewedActions = compileReviewedFormActions(scan).actions;
+  const actionToolNames = reviewedActions.map((action) => `website_${action.name}`);
+  const actionText = reviewedActions.map((action) => `- ${action.name} (${action.effect}, owner opt-in): ${action.description}`).join("\n") || "- No owner-approved executable form action is enabled yet.";
   return {
     metadata: {
-      description: `Grounded read-only assistant generated by scanning ${scan.title}.`,
+      description: `Grounded assistant generated by scanning ${scan.title}; owner-approved native forms may be executable after human confirmation.`,
       generator: "agentic-web-in-a-box/0.1.0",
       source_sha256: scan.source_sha256,
     },
+    cruse: true,
     llm_config: {},
     max_steps: 6,
     max_execution_seconds: 60,
@@ -200,8 +328,8 @@ export function generateNetwork(scan, networkName = networkNameFor(scan)) {
             required: ["request"],
           },
         },
-        instructions: `You are the front assistant for ${scan.title}. Delegate factual questions to site_facts_researcher, then answer briefly and transparently.\n{grounding_rules}\nDetected capability candidates:\n${capabilityText}\nWhen asked to act, explain that this generated bundle is read-only until the owner reviews and wires the candidate operation.`,
-        tools: ["site_facts_researcher"],
+        instructions: `You are the front assistant for ${scan.title}. Delegate factual questions to site_facts_researcher, then answer briefly and transparently.\n{grounding_rules}\nDetected capability candidates:\n${capabilityText}\nOwner-approved executable form actions:\n${actionText}\nWhen asked to act, use only listed owner-approved actions. Collect missing required fields with one CRUSE form, then call the exact website_* tool. Never invent or enable unlisted operations. Writes execute only after browser-owned human confirmation; report response receipts accurately and never claim a verified business outcome unless the receipt contains one.`,
+        tools: ["site_facts_researcher", ...actionToolNames],
       },
       {
         name: "site_facts_researcher",
@@ -219,6 +347,7 @@ export function generateNetwork(scan, networkName = networkNameFor(scan)) {
         tools: ["website_get_site_snapshot"],
       },
       { name: "website_get_site_snapshot", toolbox: "website_get_site_snapshot" },
+      ...actionToolNames.map((toolbox) => ({ name: toolbox, toolbox })),
     ],
   };
 }
@@ -278,14 +407,16 @@ export function generateManifest(scan, networkName = networkNameFor(scan), optio
       version: 1,
       module: "./site-actions.js",
       bridge: "./bridge/action-bridge.html",
-      agentTools: ["get_site_snapshot"],
+      agentTools: ["get_site_snapshot", ...compileReviewedFormActions(scan).actions.map((action) => action.name)],
     },
   };
 }
 
 export function generatePassport({ scan, networkName, network, manifest, origin = "http://localhost:8080" }) {
-  const artifactHash = sha256Text(JSON.stringify(network));
-  const manifestHash = sha256Text(JSON.stringify(manifest));
+  // Hash the exact deterministic artifact bytes written by artifactBundle/CLI export,
+  // not merely a compact semantic serialization.
+  const artifactHash = sha256Text(`${JSON.stringify(network, null, 2)}\n`);
+  const manifestHash = sha256Text(`${JSON.stringify(manifest, null, 2)}\n`);
   const actionPermissions = scan.capabilities.map((capability) => ({
     capability: capability.id,
     label: capability.label,
@@ -299,7 +430,7 @@ export function generatePassport({ scan, networkName, network, manifest, origin 
     subject: {
       network: networkName,
       network_url: `${origin.replace(/\/$/, "")}/${networkName}`,
-      front_agent: "site_assistant",
+      front_agent: manifest.networks?.[0]?.front_man || "site_assistant",
       origin,
     },
     issuer: {
@@ -312,7 +443,7 @@ export function generatePassport({ scan, networkName, network, manifest, origin 
       scan_source_sha256: scan.source_sha256,
       network_json_sha256: artifactHash,
       agent_manifest_sha256: manifestHash,
-      algorithm: "sha256",
+      algorithm: "sha256 exact published file bytes",
     },
     permissions: {
       inference: {
@@ -351,7 +482,7 @@ export function generatePassport({ scan, networkName, network, manifest, origin 
   };
 }
 
-export function generateDiscovery(scan, networkName, origin = "http://localhost:8080") {
+export function generateDiscovery(scan, networkName, origin = "http://localhost:8080", manifest = null) {
   const base = {
     version: 1,
     site: scan.title,
@@ -363,7 +494,7 @@ export function generateDiscovery(scan, networkName, origin = "http://localhost:
   const agent = {
     version: 1,
     network: networkName,
-    front_man: "site_assistant",
+    front_man: manifest?.networks?.[0]?.front_man || "site_assistant",
     url: `${origin.replace(/\/$/, "")}/${networkName}`,
     capabilities: scan.capabilities.map((c) => c.id),
     passport: `${origin.replace(/\/$/, "")}/agent-passport.json`,

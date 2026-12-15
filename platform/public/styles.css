@@ -9,7 +9,7 @@
   --line-strong: #bdb4a4;
   --accent: #284f75;
   --accent-strong: #183855;
-  --brass: #9a6a35;
+  --brass: #7d5327;
   --danger: #9c3328;
   --success: #315f49;
   --code: #222a35;
@@ -229,7 +229,7 @@ section { scroll-margin-top: 30px; }
   letter-spacing: .05em;
 }
 .status-read_only { color: var(--success); background: #eef5ef; }
-.status-inferred, .status-manual_configuration_required { color: var(--brass); background: #f6efe4; }
+.status-inferred, .status-manual_configuration_required, .status-candidate_requires_human_review { color: var(--brass); background: #f6efe4; }
 .evidence-list { margin: 0 0 14px; padding-left: 19px; color: var(--muted); }
 .evidence-focus { padding: 8px 11px; color: var(--accent); background: #eef3f7; border-color: #c6d3df; font-size: .84rem; }
 .evidence-focus:hover:not(:disabled) { background: #e2ebf1; color: var(--accent-strong); }
@@ -449,3 +449,6 @@ section { scroll-margin-top: 30px; }
   .passport-title-row, .command-item { align-items: flex-start; flex-direction: column; }
   .evidence-node strong, .evidence-node small { max-width: 210px; }
 }
+
+.text-action { border: 0; background: transparent; color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 0; cursor: pointer; }
+.navlinks a.hidden { display: none; }

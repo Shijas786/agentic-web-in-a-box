@@ -11,7 +11,8 @@
 // can load bridge/action-bridge.html. Stop it with Ctrl+C.
 
 import { appendFileSync } from "node:fs";
-import { readFile, realpath, stat } from "node:fs/promises";
+import { appendFile, readFile, realpath, stat } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { once } from "node:events";
 import http from "node:http";
 import path from "node:path";
@@ -29,6 +30,12 @@ class SiteServer {
    * The policy for the coded-tool worker, from "Static hosting" in bundle_and_hosting.md.
    */
   static WORKER_CSP = "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'";
+
+  // Pages are first-party-only for executable code. Peer composition legitimately
+  // needs broad connect/frame destinations because the caller chooses peer origins;
+  // scripts remain constrained to the owning origin, which is the important BYOK
+  // injection boundary for these static demo hosts.
+  static PAGE_CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self' https: http:; worker-src 'self' blob:; frame-src 'self' https: http:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors *";
 
   /**
    * Content types by file extension. Other files are sent as application/octet-stream.
@@ -78,6 +85,7 @@ class SiteServer {
     // The real path of the site folder, set by start(). Every served file must be inside it.
     this.root = null;
     this.server = null;
+    this.demoWrites = new Map();
   }
 
   /**
@@ -222,6 +230,68 @@ class SiteServer {
     }
   }
 
+  async readBody(request, limit = 16384) {
+    let body = "";
+    for await (const chunk of request) {
+      body += chunk;
+      if (body.length > limit) throw new Error("Demo form payload too large.");
+    }
+    return body;
+  }
+
+  stablePayloadHash(params) {
+    const entries = [...params.entries()].filter(([key]) => key !== "agentic_request_id").sort();
+    return createHash("sha256").update(JSON.stringify(entries)).digest("hex");
+  }
+
+  async demoWrite(request, response, urlPath) {
+    const specs = {
+      "/reserve-workshop": { kind: "workshop_seat", prefix: "WS", required: ["name", "email", "seats"] },
+      "/book-consultation": { kind: "design_consultation", prefix: "DC", required: ["name", "email", "service", "date"] },
+      "/contact": { kind: "contact_message", prefix: "CM", required: ["email", "message"] },
+    };
+    const spec = specs[urlPath];
+    if (!spec) return false;
+    try {
+      const params = new URLSearchParams(await this.readBody(request));
+      const missing = spec.required.filter((key) => !String(params.get(key) || "").trim());
+      if (missing.length) throw new Error(`Missing required fields: ${missing.join(", ")}`);
+      const email = String(params.get("email") || "");
+      if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error("A valid email address is required.");
+      if (urlPath === "/reserve-workshop") {
+        const seats = Number(params.get("seats"));
+        if (!Number.isInteger(seats) || seats < 1 || seats > 4) throw new Error("Seats must be an integer from 1 to 4.");
+      }
+      if (urlPath === "/book-consultation" && !/^20\d{2}-\d{2}-\d{2}$/.test(String(params.get("date") || ""))) throw new Error("Date must use YYYY-MM-DD.");
+      const idempotencyKey = String(params.get("agentic_request_id") || "");
+      if (idempotencyKey && this.demoWrites.has(idempotencyKey)) {
+        const replay = this.demoWrites.get(idempotencyKey);
+        this.send(request, response, urlPath, 200, { "Content-Type": "application/json; charset=utf-8" }, JSON.stringify({ ...replay, idempotentReplay: true }));
+        return true;
+      }
+      const payloadHash = this.stablePayloadHash(params);
+      const receipt = {
+        ok: true,
+        receiptId: `${spec.prefix}-${payloadHash.slice(0, 10).toUpperCase()}`,
+        businessOutcome: "simulated_demo_write_recorded",
+        kind: spec.kind,
+        payloadHash,
+        persisted: true,
+        note: "Demo write endpoint persisted a receipt without storing personal payload fields.",
+        createdAt: new Date().toISOString(),
+      };
+      if (idempotencyKey) {
+        if (this.demoWrites.size > 1000) this.demoWrites.delete(this.demoWrites.keys().next().value);
+        this.demoWrites.set(idempotencyKey, receipt);
+      }
+      await appendFile(path.join(this.root, ".agentic-demo-write-log.jsonl"), `${JSON.stringify(receipt)}\n`);
+      this.send(request, response, urlPath, 200, { "Content-Type": "application/json; charset=utf-8" }, JSON.stringify(receipt));
+    } catch (error) {
+      this.send(request, response, urlPath, 422, { "Content-Type": "application/json; charset=utf-8" }, JSON.stringify({ ok: false, error: error.message }));
+    }
+    return true;
+  }
+
   /**
    * Answer one request with a file from the site folder.
    *
@@ -234,6 +304,9 @@ class SiteServer {
       urlPath = new URL(request.url, "http://localhost").pathname;
     } catch (error) {
       this.send(request, response, urlPath, 400, {}, "Bad request");
+      return;
+    }
+    if (request.method === "POST" && await this.demoWrite(request, response, urlPath)) {
       return;
     }
     if (request.method !== "GET" && request.method !== "HEAD") {
@@ -399,6 +472,10 @@ class SiteServer {
   send(request, response, urlPath, status, headers, body) {
     // A reload must never show files cached from another site served on this port before.
     headers["Cache-Control"] = "no-store";
+    headers["X-Content-Type-Options"] = "nosniff";
+    headers["Referrer-Policy"] = "no-referrer";
+    headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=()";
+    if (!headers["Content-Security-Policy"]) headers["Content-Security-Policy"] = SiteServer.PAGE_CSP;
     headers["Content-Length"] = Buffer.byteLength(body);
     // Log before the reply ends, so a check that reads the log after the reply sees this line.
     this.log(request, urlPath, status);

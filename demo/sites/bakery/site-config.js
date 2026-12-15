@@ -67,5 +67,5 @@ export const SITE = {
       ]
     }
   ],
-  "origin": "https://combined-long-sensors-cup.trycloudflare.com"
+  "origin": "http://localhost:8081"
 };

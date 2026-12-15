@@ -79,5 +79,5 @@
     "passport": "./agent-passport.json",
     "well_known": "./.well-known/nsdeploy.json"
   },
-  "origin": "https://assignments-hosted-drunk-clause.trycloudflare.com"
+  "origin": "http://[::1]:8083"
 }

@@ -1,15 +1,18 @@
 import http from "node:http";
-import { readFile, realpath, stat } from "node:fs/promises";
+import { appendFile, readFile, realpath, stat } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { artifactBundle } from "../src/artifact-factory.mjs";
 import { scanWebsite } from "../src/website-intel.mjs";
-import { scanHtml } from "../src/scanner.mjs";
+import { scanHtml, generateDiscovery, generatePassport } from "../src/scanner.mjs";
+import { signPassport } from "../src/passport-proof.mjs";
 import { AgentNetwork, validateNetwork } from "../runtime/kernel.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = path.join(ROOT, "platform", "public");
 const scanRateWindows = new Map();
+const demoWrites = new Map();
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -24,12 +27,17 @@ const TYPES = {
   ".ico": "image/x-icon",
 };
 
+const PLATFORM_CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+
 function send(res, status, body, headers = {}) {
   const data = typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body);
   res.writeHead(status, {
     "content-type": typeof body === "object" && !Buffer.isBuffer(body) ? "application/json; charset=utf-8" : "text/plain; charset=utf-8",
     "cache-control": "no-store",
     "x-content-type-options": "nosniff",
+    "content-security-policy": PLATFORM_CSP,
+    "referrer-policy": "no-referrer",
+    "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
     ...headers,
   });
   res.end(data);
@@ -37,10 +45,15 @@ function send(res, status, body, headers = {}) {
 
 function allowScanRequest(req) {
   const now = Date.now();
-  const forwarded = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
+  // Raw X-Forwarded-For is client-controlled. Trust it only when the operator
+  // explicitly declares that the deployment proxy overwrites it; otherwise a
+  // shared proxy address is rate-limited, which is strict but fail-closed.
+  const trustProxy = process.env.AGENTIC_TRUST_PROXY === "true";
+  const forwarded = trustProxy ? String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() : "";
   const key = forwarded || req.socket.remoteAddress || "unknown";
   const windowMs = 10 * 60 * 1000;
   const limit = 12;
+  if (scanRateWindows.size > 5000) scanRateWindows.delete(scanRateWindows.keys().next().value);
   const recent = (scanRateWindows.get(key) || []).filter((time) => now - time < windowMs);
   if (recent.length >= limit) {
     scanRateWindows.set(key, recent);
@@ -116,9 +129,97 @@ async function sampleScan(req, res) {
   });
 }
 
+async function rebundleArtifacts(req, res) {
+  try {
+    const input = await readJson(req);
+    const networkName = String(input.networkName || "scanned_network");
+    const scan = input.scan;
+    const network = typeof input.network === "string" ? JSON.parse(input.network) : input.network;
+    const manifest = typeof input.manifest === "string" ? JSON.parse(input.manifest) : input.manifest;
+    if (!scan || !network || !manifest) return send(res, 400, { ok: false, error: "scan, network and manifest are required." });
+    const origin = scan.final_url ? new URL(scan.final_url).origin : "http://localhost:8080";
+    const passport = signPassport(generatePassport({ scan, networkName, network, manifest, origin }));
+    const discovery = generateDiscovery(scan, networkName, origin, manifest);
+    send(res, 200, {
+      ok: true,
+      artifacts: {
+        "agent-passport.json": `${JSON.stringify(passport, null, 2)}\n`,
+        ".well-known/nsdeploy.json": `${JSON.stringify(discovery.nsdeploy, null, 2)}\n`,
+        ".well-known/nsdeploy-agent.json": `${JSON.stringify(discovery.nsdeployAgent, null, 2)}\n`,
+      },
+    });
+  } catch (error) {
+    send(res, 400, { ok: false, error: error.message });
+  }
+}
+
+async function readBody(req, limit = 16384) {
+  let body = "";
+  for await (const chunk of req) {
+    body += chunk;
+    if (body.length > limit) throw new Error("Demo form payload too large.");
+  }
+  return body;
+}
+
+function stablePayloadHash(params) {
+  const entries = [...params.entries()].filter(([key]) => key !== "agentic_request_id").sort();
+  return createHash("sha256").update(JSON.stringify(entries)).digest("hex");
+}
+
+async function demoWrite(req, res, pathname) {
+  const specs = {
+    "/reserve-workshop": { kind: "workshop_seat", prefix: "WS", required: ["name", "email", "seats"] },
+    "/book-consultation": { kind: "design_consultation", prefix: "DC", required: ["name", "email", "service", "date"] },
+    "/contact": { kind: "contact_message", prefix: "CM", required: ["email", "message"] },
+  };
+  const spec = specs[pathname];
+  if (!spec || req.method !== "POST") return false;
+  try {
+    const params = new URLSearchParams(await readBody(req));
+    const missing = spec.required.filter((key) => !String(params.get(key) || "").trim());
+    if (missing.length) throw new Error(`Missing required fields: ${missing.join(", ")}`);
+    const email = String(params.get("email") || "");
+    if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error("A valid email address is required.");
+    if (pathname === "/reserve-workshop") {
+      const seats = Number(params.get("seats"));
+      if (!Number.isInteger(seats) || seats < 1 || seats > 4) throw new Error("Seats must be an integer from 1 to 4.");
+    }
+    if (pathname === "/book-consultation" && !/^20\d{2}-\d{2}-\d{2}$/.test(String(params.get("date") || ""))) throw new Error("Date must use YYYY-MM-DD.");
+    const idempotencyKey = String(params.get("agentic_request_id") || "");
+    if (idempotencyKey && demoWrites.has(idempotencyKey)) {
+      return send(res, 200, { ...demoWrites.get(idempotencyKey), idempotentReplay: true }), true;
+    }
+    const payloadHash = stablePayloadHash(params);
+    const receipt = {
+      ok: true,
+      receiptId: `${spec.prefix}-${payloadHash.slice(0, 10).toUpperCase()}`,
+      businessOutcome: "simulated_demo_write_recorded",
+      kind: spec.kind,
+      payloadHash,
+      persisted: true,
+      note: "Demo write endpoint persisted a receipt without storing personal payload fields.",
+      createdAt: new Date().toISOString(),
+    };
+    if (idempotencyKey) {
+      if (demoWrites.size > 1000) demoWrites.delete(demoWrites.keys().next().value);
+      demoWrites.set(idempotencyKey, receipt);
+    }
+    await appendFile(path.join(ROOT, ".agentic-demo-write-log.jsonl"), `${JSON.stringify(receipt)}\n`);
+    send(res, 200, receipt);
+  } catch (error) {
+    send(res, 422, { ok: false, error: error.message });
+  }
+  return true;
+}
+
 async function handleApi(req, res, pathname) {
   if (pathname === "/api/sample-scan" && req.method === "POST") {
     await sampleScan(req, res);
+    return true;
+  }
+  if (pathname === "/api/rebundle" && req.method === "POST") {
+    await rebundleArtifacts(req, res);
     return true;
   }
   if (pathname === "/api/scan" && req.method === "POST") {
@@ -187,6 +288,7 @@ export function createPlatformServer() {
     try {
       const pathname = new URL(req.url, "http://localhost").pathname;
       if (await handleApi(req, res, pathname)) return;
+      if (await demoWrite(req, res, pathname)) return;
       if (req.method !== "GET" && req.method !== "HEAD") return send(res, 405, "Method not allowed");
       await serveStatic(req, res, pathname);
     } catch (error) {

@@ -178,7 +178,15 @@ async function scriptedChat({ messages = [], tools = [], onContentDelta }) {
 
 export function installScriptedPlanner() {
   if (LlmClient.prototype.__agenticWebScriptedPlanner) return false;
-  LlmClient.prototype.__agenticWebScriptedPlanner = scriptedChat;
-  LlmClient.prototype.chat = scriptedChat;
+  const originalChat = LlmClient.prototype.chat;
+  const routedChat = function routedMissionPlanner(args) {
+    const model = typeof args?.model === "string" ? args.model : "";
+    if (this.baseUrl === "browser://mock" || this.mock || /neuro-san-mock/.test(model)) {
+      return scriptedChat.call(this, args);
+    }
+    return originalChat.call(this, args);
+  };
+  LlmClient.prototype.__agenticWebScriptedPlanner = routedChat;
+  LlmClient.prototype.chat = routedChat;
   return true;
 }

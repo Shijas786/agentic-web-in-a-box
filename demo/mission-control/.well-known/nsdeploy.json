@@ -1,10 +1,10 @@
 {
   "version": 1,
   "site": "Weekend Mission Control",
-  "manifest": "https://florida-removing-fat-roughly.trycloudflare.com/agent-manifest.json",
+  "manifest": "http://127.0.0.1:8080/agent-manifest.json",
   "networks": [
     "weekend_mission_control"
   ],
-  "passport": "https://florida-removing-fat-roughly.trycloudflare.com/agent-passport.json",
-  "updated_at": "2026-12-15T02:33:44.170Z"
+  "passport": "http://127.0.0.1:8080/agent-passport.json",
+  "updated_at": "2026-12-15T09:24:44.667Z"
 }

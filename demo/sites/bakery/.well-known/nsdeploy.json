@@ -1,10 +1,10 @@
 {
   "version": 1,
   "site": "Golden Crust Bakery",
-  "manifest": "https://combined-long-sensors-cup.trycloudflare.com/agent-manifest.json",
+  "manifest": "http://localhost:8081/agent-manifest.json",
   "networks": [
     "golden_crust_bakery"
   ],
-  "passport": "https://combined-long-sensors-cup.trycloudflare.com/agent-passport.json",
-  "updated_at": "2026-12-15T02:36:36.488Z"
+  "passport": "http://localhost:8081/agent-passport.json",
+  "updated_at": "2026-12-15T09:24:44.555Z"
 }

@@ -2,11 +2,11 @@
   "version": 1,
   "network": "harborlight_hotel",
   "front_man": "hotel_assistant",
-  "url": "https://challenge-tune-breath-olympics.trycloudflare.com/harborlight_hotel",
+  "url": "http://127.0.0.2:8082/harborlight_hotel",
   "capabilities": [
     "catalog",
     "quote",
     "demo_reservation"
   ],
-  "passport": "https://challenge-tune-breath-olympics.trycloudflare.com/agent-passport.json"
+  "passport": "http://127.0.0.2:8082/agent-passport.json"
 }

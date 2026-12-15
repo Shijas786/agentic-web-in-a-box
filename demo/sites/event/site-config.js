@@ -67,5 +67,5 @@ export const SITE = {
       ]
     }
   ],
-  "origin": "https://assignments-hosted-drunk-clause.trycloudflare.com"
+  "origin": "http://[::1]:8083"
 };

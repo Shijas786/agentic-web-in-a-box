@@ -6,22 +6,22 @@ export const MISSION_CONFIG = {
     {
       "key": "bakery",
       "label": "Golden Crust Bakery",
-      "origin": "https://combined-long-sensors-cup.trycloudflare.com",
-      "networkUrl": "https://combined-long-sensors-cup.trycloudflare.com/golden_crust_bakery",
+      "origin": "http://localhost:8081",
+      "networkUrl": "http://localhost:8081/golden_crust_bakery",
       "permission": "public catalog/quote reads after consent; preorder write stays on bakery origin"
     },
     {
       "key": "hotel",
       "label": "Harborlight Hotel",
-      "origin": "https://challenge-tune-breath-olympics.trycloudflare.com",
-      "networkUrl": "https://challenge-tune-breath-olympics.trycloudflare.com/harborlight_hotel",
+      "origin": "http://127.0.0.2:8082",
+      "networkUrl": "http://127.0.0.2:8082/harborlight_hotel",
       "permission": "public room/quote reads after consent; reservation write stays on hotel origin"
     },
     {
       "key": "event",
       "label": "Marrow Point Events",
-      "origin": "https://assignments-hosted-drunk-clause.trycloudflare.com",
-      "networkUrl": "https://assignments-hosted-drunk-clause.trycloudflare.com/marrow_point_events",
+      "origin": "http://[::1]:8083",
+      "networkUrl": "http://[::1]:8083/marrow_point_events",
       "permission": "public event/quote reads after consent; ticket write stays on event origin"
     }
   ],

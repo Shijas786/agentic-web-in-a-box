@@ -3,21 +3,21 @@
   "note": "Experimental identity/permission/reputation extension, not required for MVP Profile 0.3 conformance.",
   "subject": {
     "network": "weekend_mission_control",
-    "network_url": "https://florida-removing-fat-roughly.trycloudflare.com/weekend_mission_control",
+    "network_url": "http://127.0.0.1:8080/weekend_mission_control",
     "front_agent": "weekend_concierge",
-    "origin": "https://florida-removing-fat-roughly.trycloudflare.com",
-    "identity": "did:web:florida-removing-fat-roughly.trycloudflare.com"
+    "origin": "http://127.0.0.1:8080",
+    "identity": "did:web:127.0.0.1%3A8080"
   },
   "issuer": {
     "name": "Agentic Web in a Box demo issuer",
     "version": "0.1.0",
     "self_attested": true
   },
-  "issued_at": "2026-12-15T02:33:44.167Z",
+  "issued_at": "2026-12-15T09:24:44.664Z",
   "artifact_integrity": {
     "algorithm": "sha256",
-    "network_json_sha256": "baecfd1544be4751bf5a6df3a68875ffcee66ac76828956a8ab6d140d77a3f45",
-    "agent_manifest_sha256": "d76c29b101a1ba653ace58454a0cc709da2ff124c1fbf50fea506f909da64efa"
+    "network_json_sha256": "d21ef00f3362f17a177a452c24369ba35f9f454e181c594fb3d54ad726757912",
+    "agent_manifest_sha256": "ec9a4ac885bbedcb22c380ba5d85296d0d599e23ba3ba321d66784b340627027"
   },
   "permissions": {
     "inference": {
@@ -33,22 +33,22 @@
     "peers": [
       {
         "key": "bakery",
-        "url": "https://combined-long-sensors-cup.trycloudflare.com/golden_crust_bakery",
-        "origin": "https://combined-long-sensors-cup.trycloudflare.com",
+        "url": "http://localhost:8081/golden_crust_bakery",
+        "origin": "http://localhost:8081",
         "approval": "interactive consent before first contact",
         "data_class": "public quote request only"
       },
       {
         "key": "hotel",
-        "url": "https://challenge-tune-breath-olympics.trycloudflare.com/harborlight_hotel",
-        "origin": "https://challenge-tune-breath-olympics.trycloudflare.com",
+        "url": "http://127.0.0.2:8082/harborlight_hotel",
+        "origin": "http://127.0.0.2:8082",
         "approval": "interactive consent before first contact",
         "data_class": "public quote request only"
       },
       {
         "key": "event",
-        "url": "https://assignments-hosted-drunk-clause.trycloudflare.com/marrow_point_events",
-        "origin": "https://assignments-hosted-drunk-clause.trycloudflare.com",
+        "url": "http://[::1]:8083/marrow_point_events",
+        "origin": "http://[::1]:8083",
         "approval": "interactive consent before first contact",
         "data_class": "public quote request only"
       }
@@ -82,18 +82,18 @@
   },
   "proof": {
     "type": "EcdsaSecp256r1Signature2026",
-    "created": "2026-12-15T02:33:44.169Z",
+    "created": "2026-12-15T09:24:44.666Z",
     "proofPurpose": "artifact_integrity_self_attestation",
     "verificationMethod": {
       "type": "JsonWebKey2020",
       "publicKeyJwk": {
         "kty": "EC",
-        "x": "Mp7TNOeeLz_RjBKp3u06gwqHE_GNfI_5xHAcA-oTtz8",
-        "y": "uqm7hFMtYT8U78PLHXejJyZyEx_Cxyl5joIwZJny4CU",
+        "x": "eNMpN2cShlPuT8qWOQRYp3MfMbZ7eFT354rHdCw_lJU",
+        "y": "JxbWa9Sd04jW8GTcCneeR05wj7cXQOObQw3qmiQB1y4",
         "crv": "P-256"
       }
     },
-    "signatureValue": "3vZHXsZgJdAV2wAyVijEHewMD2Y3BheqvcMEcQ5JQHhlquwidQTJzK0Qq2ykKqWCwR-5tlJG1Nq1JZAPpDfv8Q",
+    "signatureValue": "_XwKVlfeQixGjg4FHXlzywNru0_H4iQw05L1j7-aBCwyhhkC2M2fJoVZku9dJsN8KyJBQOgY_k8MB7cDdPM_Mg",
     "canonicalization": "sorted-json-keys/1"
   }
 }

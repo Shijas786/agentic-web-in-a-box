@@ -13,16 +13,17 @@ function usage() {
 
 Examples:
   node bin/agentify-scan.mjs https://example.com --out out/example-agent
-  node bin/agentify-scan.mjs ./tests/fixtures/bakery.html --out out/local-bakery
+  node bin/agentify-scan.mjs ./tests/fixtures/bakery.html --out out/local-bakery --origin http://127.0.0.1:8090
 `;
 }
 
 function parse(argv) {
-  const options = { input: null, out: null, name: null, crawl: true };
+  const options = { input: null, out: null, name: null, crawl: true, origin: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--out") options.out = argv[++i];
     else if (arg === "--name") options.name = argv[++i];
+    else if (arg === "--origin") options.origin = argv[++i];
     else if (arg === "--no-crawl") options.crawl = false;
     else if (arg === "--help" || arg === "-h") options.help = true;
     else if (!options.input) options.input = arg;
@@ -49,6 +50,7 @@ async function main(argv) {
     scan = scanHtml(html, path.resolve(options.input));
     scan.pages_analyzed = [{ url: path.resolve(options.input), status: "local-file", bytes: Buffer.byteLength(html), title: scan.title }];
     scan.scan_errors = [];
+    if (options.origin) scan.final_url = new URL("/" , options.origin).href;
     scan.safety = {
       authorized_owner_directed_scan: true,
       local_file_input: true,

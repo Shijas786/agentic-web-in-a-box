@@ -278,6 +278,7 @@ function networkFor(site) {
       vertical: site.vertical,
       generator: "agentic-web-in-a-box/0.1.0",
     },
+    cruse: true,
     llm_config: {},
     max_steps: 10,
     max_execution_seconds: 75,

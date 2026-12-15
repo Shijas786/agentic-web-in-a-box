@@ -254,6 +254,13 @@ export function validateNetwork(network) {
   const errors = validate_network(network.config).filter((message) =>
     ![...network.linkSlots].some((ref) => message.includes(`references missing tool '${ref}'.`))
   );
+  const seenNames = new Set();
+  for (const agent of network.config.tools || []) {
+    if (typeof agent?.name !== "string") continue;
+    if (seenNames.has(agent.name)) errors.push(`Duplicate agent name '${agent.name}'.`);
+    seenNames.add(agent.name);
+  }
+
   const warnings = [];
 
   // The externals/mcps list (for the trace's cross-origin permission view) is a

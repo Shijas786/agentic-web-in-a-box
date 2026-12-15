@@ -14,7 +14,9 @@ export class AssistantMount {
       });
       AssistantMount.engine = booted.engine;
       window.agenticMission = { engine: booted.engine, AssistantMount };
-      status.textContent = "Mission control connected. Zero-key scripted planner active; BYOK remains available in settings.";
+      status.textContent = booted.engine.mockLLM
+        ? "Mission control connected. Zero-key scripted planner active; choosing a real BYOK provider switches to live model reasoning."
+        : "Mission control connected to live BYOK model reasoning.";
       return booted.engine;
     } catch (error) {
       status.textContent = "The mission-control assistant could not load.";

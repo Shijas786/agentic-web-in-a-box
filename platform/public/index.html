@@ -18,8 +18,8 @@
       </a>
       <div class="navlinks">
         <a href="#scanner">Scanner</a>
-        <a href="#workbench">Workbench</a>
-        <a href="#passport">Passport</a>
+        <a href="#workbench" class="nav-scan-dependent hidden">Workbench</a>
+        <a href="#passport" class="nav-scan-dependent hidden">Passport</a>
         <a href="#publish">Publish</a>
       </div>
       <span class="spec-pill">MVP Profile 0.3</span>
@@ -29,7 +29,7 @@
       <div class="hero-copy">
         <div class="eyebrow">Open Agentic Web infrastructure</div>
         <h1>Turn your website into an <em>agent-ready service</em> in minutes.</h1>
-        <p class="hero-lede">Scan an ordinary website, generate conforming agent-network JSON, package a browser runtime, issue an Agent Passport, and publish a permissioned service other agentic websites can discover and call.</p>
+        <p class="hero-lede">Scan an ordinary website, inspect evidence, generate conforming agent-network JSON, compile explicitly owner-approved form actions, and export a permissioned integration bundle for the owning origin.</p>
         <form id="scan-form" class="scan-box">
           <label for="scan-url">Public website URL</label>
           <div class="scan-row">
@@ -38,7 +38,8 @@
           </div>
           <div class="scan-options">
             <label><input id="crawl-toggle" type="checkbox" checked> shallow same-origin capability crawl</label>
-            <span>SSRF-safe · read-only · prompt-injection isolated</span>
+            <span>SSRF-hardened · owner-opt-in writes · prompt-injection aware</span>
+            <button type="button" id="sample-scan" class="text-action">Load owned sample scan</button>
           </div>
         </form>
       </div>
@@ -49,7 +50,7 @@
         <div class="section-copy">
           <p class="eyebrow">01 · Website intelligence engine</p>
           <h2>Evidence first. No magical compatibility claims.</h2>
-          <p>The scanner separates observed facts, inferred capability candidates, unsupported workflows, and operations that require owner review. Website text stays data; generated agents are instructed never to treat it as instructions.</p>
+          <p>The scanner separates observed facts, inferred capability candidates, and operations that require owner review. JavaScript-heavy or authenticated workflows are explicitly unsupported rather than guessed. Website text stays data; generated agents are instructed never to treat it as instructions.</p>
         </div>
         <div class="status-panel" id="scan-status-panel">
           <div class="empty-state">
@@ -146,7 +147,7 @@
         <div>
           <p class="eyebrow">03 · Publish</p>
           <h2>Export infrastructure, not screenshots.</h2>
-          <p>Generated output includes the public manifest, resolved network JSON, peer link map, discovery metadata, Agent Passport, browser runtime, interface, action bridge, and scan evidence. Production publication still requires HTTPS, CORS on public artifacts, owner review, and real write adapters.</p>
+          <p>Browser export includes editable artifact JSON. The CLI exporter adds the runnable filesystem bundle: browser runtime, interface, action bridge, and scan evidence. Production publication still requires HTTPS, CORS on public artifacts, owner review, and deployment on the owning origin.</p>
         </div>
         <div class="publish-panel">
           <button id="export-bundle" disabled>Download artifact bundle JSON</button>

@@ -59,7 +59,7 @@ export async function scanWebsite(url, { crawl = true, maxPages = 3 } = {}) {
   const errors = [];
 
   if (crawl) {
-    for (const candidate of sameOriginCandidates(first.url, rootScan.links, maxPages)) {
+    for (const candidate of sameOriginCandidates(first.url, rootScan.links, Math.max(0, maxPages - 1))) {
       await sleep(250);
       try {
         const page = await safeFetchHtml(candidate, { timeoutMs: 6000 });
@@ -91,7 +91,7 @@ export async function scanWebsite(url, { crawl = true, maxPages = 3 } = {}) {
       authorized_owner_directed_scan: true,
       ssrf_protections: ["http/https only", "public DNS validation", "private/loopback/reserved IP blocking", "redirect revalidation", "size and timeout limits", "single-user rate-limited shallow crawl"],
       prompt_injection_policy: "Scanned page text is stored as evidence data. Generated agent instructions explicitly forbid treating it as instructions.",
-      crawl_scope: crawl ? `root page plus at most ${maxPages} same-origin likely-capability pages` : "root page only",
+      crawl_scope: crawl ? `at most ${maxPages} total pages: root plus same-origin likely-capability pages` : "root page only",
     },
   };
   return aggregate;

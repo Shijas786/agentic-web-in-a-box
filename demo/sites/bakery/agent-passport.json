@@ -3,21 +3,21 @@
   "note": "Experimental identity/permission/reputation extension. MVP Profile 0.3 conformance does not depend on this file.",
   "subject": {
     "network": "golden_crust_bakery",
-    "network_url": "https://combined-long-sensors-cup.trycloudflare.com/golden_crust_bakery",
+    "network_url": "http://localhost:8081/golden_crust_bakery",
     "front_agent": "bakery_assistant",
-    "origin": "https://combined-long-sensors-cup.trycloudflare.com",
-    "identity": "did:web:combined-long-sensors-cup.trycloudflare.com"
+    "origin": "http://localhost:8081",
+    "identity": "did:web:localhost%3A8081"
   },
   "issuer": {
     "name": "Agentic Web in a Box demo issuer",
     "version": "0.1.0",
     "self_attested": true
   },
-  "issued_at": "2026-12-15T02:36:36.485Z",
+  "issued_at": "2026-12-15T09:24:44.552Z",
   "artifact_integrity": {
     "algorithm": "sha256",
-    "network_json_sha256": "7ee654d4416285a63172b298547007d48c412a3d972ca06c4dbc9fde891c45d3",
-    "agent_manifest_sha256": "41eef446b756af11337c090c1d425fdac23d88a52d6c878c02d8874672ae7fad"
+    "network_json_sha256": "f01e691bf62d39bac8bd3df8504de94863336fdc610bc3877ab91eb07ba25843",
+    "agent_manifest_sha256": "11f4e6db436dca544e257212b7cee9846b7ba39d9213c2ea0cd58a3368402b51"
   },
   "permissions": {
     "inference": {
@@ -77,18 +77,18 @@
   },
   "proof": {
     "type": "EcdsaSecp256r1Signature2026",
-    "created": "2026-12-15T02:36:36.488Z",
+    "created": "2026-12-15T09:24:44.554Z",
     "proofPurpose": "artifact_integrity_self_attestation",
     "verificationMethod": {
       "type": "JsonWebKey2020",
       "publicKeyJwk": {
         "kty": "EC",
-        "x": "ElmLn11S9uJ8NZxLCuV3ZOryhGrl1pezvrOlyVek0E4",
-        "y": "PQbGHslxi43g-yRa7HPfSVDva0RekI3VoA1J0qUONwY",
+        "x": "b6vuyvoR7_B_cNpJMkO9W9gigSwuJt-NHJIkzz5DxEs",
+        "y": "noTqtQBx2Mm5LBGmaapY8ngZvB7sk5C5tSrgZ-O8uLc",
         "crv": "P-256"
       }
     },
-    "signatureValue": "YV9uEr6jfgok29NXWu0YyRuTioT1Ejq-1drLbAZ6gta2OWZl_eZZ7PdRnqy-h8NTywwlivhgek4xJBOcbxKRvA",
+    "signatureValue": "Q9jaTtclJmg-8wRps-EQnMF8wVxBEW0WXiWpjDNainGq0LQwRIohMhdN4CsLzfC8O2E6pwfgeqIpZcIproODug",
     "canonicalization": "sorted-json-keys/1"
   }
 }
