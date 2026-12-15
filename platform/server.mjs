@@ -9,6 +9,7 @@ import { AgentNetwork, validateNetwork } from "../runtime/kernel.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = path.join(ROOT, "platform", "public");
+const scanRateWindows = new Map();
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -30,6 +31,22 @@ function send(res, status, body, headers = {}) {
     ...headers,
   });
   res.end(data);
+}
+
+function allowScanRequest(req) {
+  const now = Date.now();
+  const forwarded = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
+  const key = forwarded || req.socket.remoteAddress || "unknown";
+  const windowMs = 10 * 60 * 1000;
+  const limit = 12;
+  const recent = (scanRateWindows.get(key) || []).filter((time) => now - time < windowMs);
+  if (recent.length >= limit) {
+    scanRateWindows.set(key, recent);
+    return false;
+  }
+  recent.push(now);
+  scanRateWindows.set(key, recent);
+  return true;
 }
 
 async function readJson(req) {
@@ -103,6 +120,10 @@ async function handleApi(req, res, pathname) {
     return true;
   }
   if (pathname === "/api/scan" && req.method === "POST") {
+    if (!allowScanRequest(req)) {
+      send(res, 429, { ok: false, error: "Scan rate limit reached. Use the owned sample fixture or retry later." });
+      return true;
+    }
     const input = await readJson(req);
     if (!input.url || typeof input.url !== "string") return send(res, 400, { ok: false, error: "url is required." });
     const started = Date.now();

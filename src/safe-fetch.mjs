@@ -25,7 +25,12 @@ export function isBlockedIp(ip) {
   }
   if (version === 6) {
     const normalized = ip.toLowerCase();
-    return normalized === "::1" || normalized === "::" || normalized.startsWith("fe80") || normalized.startsWith("fc") || normalized.startsWith("fd") || normalized.startsWith("ff");
+    if (normalized.startsWith("::ffff:")) {
+      const mapped = normalized.slice(7);
+      if (net.isIP(mapped) === 4) return isBlockedIp(mapped);
+      return true;
+    }
+    return normalized === "::1" || normalized === "::" || normalized.startsWith("fe80") || normalized.startsWith("fc") || normalized.startsWith("fd") || normalized.startsWith("ff") || normalized.startsWith("2001:db8");
   }
   return true;
 }

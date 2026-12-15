@@ -37,6 +37,7 @@ test("artifact factory escapes untrusted website copy in generated HTML", () => 
 
 test("public SSRF guard rejects loopback and non-http URLs", async () => {
   await assert.rejects(() => assertPublicHttpUrl("http://127.0.0.1:8080/"));
+  await assert.rejects(() => assertPublicHttpUrl("http://[::ffff:127.0.0.1]/"));
   await assert.rejects(() => assertPublicHttpUrl("file:///etc/passwd"));
 });
 
