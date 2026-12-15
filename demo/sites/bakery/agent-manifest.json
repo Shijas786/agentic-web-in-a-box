@@ -79,5 +79,5 @@
     "passport": "./agent-passport.json",
     "well_known": "./.well-known/nsdeploy.json"
   },
-  "origin": "https://sessions-pixel-benchmark-sol.trycloudflare.com"
+  "origin": "https://combined-long-sensors-cup.trycloudflare.com"
 }

@@ -67,5 +67,5 @@ export const SITE = {
       ]
     }
   ],
-  "origin": "https://sessions-pixel-benchmark-sol.trycloudflare.com"
+  "origin": "https://combined-long-sensors-cup.trycloudflare.com"
 };

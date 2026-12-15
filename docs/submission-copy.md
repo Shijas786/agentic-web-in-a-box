@@ -22,6 +22,7 @@ The included public federation proof shows why this matters: independent bakery,
 - **Evidence over hallucination:** capabilities are tagged as observed, inferred, unsupported, or requiring human configuration, with extracted DOM evidence available for inspection.
 - **Real permission boundary demo:** bakery/hotel/event quote reads federate after consent, while reservation writes execute only after human confirmation on the owning origin and produce an audit receipt with a payload hash.
 - **Signed Agent Passport:** generated passports include ECDSA P-256 artifact-integrity proofs and browser-visible verification badges. This is experimental self-attestation, not a trust-root claim.
+- **Custom visual system:** generated 3D product/business artwork with GPU-encoded motion loops across the product, mission-control, sample, and independent demo websites.
 - **Zero-key deterministic demo:** judges can run the federated proof without sharing an LLM key, while BYOK remains available.
 - **Open web native:** agents execute in the browser using ordinary web technology rather than a closed server-side orchestration silo.
 
@@ -29,11 +30,11 @@ The included public federation proof shows why this matters: independent bakery,
 
 Current session-bound public demo origins:
 
-- Mission control: https://mighty-status-perth-shops.trycloudflare.com/
-- Bakery: https://sessions-pixel-benchmark-sol.trycloudflare.com/
-- Hotel: https://eng-advancement-jesus-table.trycloudflare.com/
-- Events: https://maine-crucial-confidence-hammer.trycloudflare.com/
-- Product platform: https://release-interval-pound-david.trycloudflare.com/
+- Mission control: https://florida-removing-fat-roughly.trycloudflare.com/
+- Bakery: https://combined-long-sensors-cup.trycloudflare.com/
+- Hotel: https://challenge-tune-breath-olympics.trycloudflare.com/
+- Events: https://assignments-hosted-drunk-clause.trycloudflare.com/
+- Product platform: https://articles-limitation-her-print.trycloudflare.com/
 
 These are Cloudflare quick tunnels tied to the active demo session. They prove real multi-origin public interoperability, but final submission should replace them with durable production HTTPS origins.
 

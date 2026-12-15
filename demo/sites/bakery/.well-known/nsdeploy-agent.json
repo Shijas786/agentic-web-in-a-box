@@ -2,11 +2,11 @@
   "version": 1,
   "network": "golden_crust_bakery",
   "front_man": "bakery_assistant",
-  "url": "https://sessions-pixel-benchmark-sol.trycloudflare.com/golden_crust_bakery",
+  "url": "https://combined-long-sensors-cup.trycloudflare.com/golden_crust_bakery",
   "capabilities": [
     "catalog",
     "quote",
     "demo_reservation"
   ],
-  "passport": "https://sessions-pixel-benchmark-sol.trycloudflare.com/agent-passport.json"
+  "passport": "https://combined-long-sensors-cup.trycloudflare.com/agent-passport.json"
 }

@@ -191,3 +191,8 @@ button:hover { transform: translateY(-2px); box-shadow: 0 16px 44px rgba(70,224,
 .boundary-columns li { display: grid; gap: 2px; border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
 .boundary-columns li span { color: var(--muted); font-size: .88rem; }
 @media (max-width: 860px) { .boundary-lab, .boundary-columns { grid-template-columns: 1fr; } }
+
+/* Generated federation artwork */
+.federation-art { margin: 0; padding: 18px; overflow: hidden; }
+.federation-art img, .federation-art video { display: block; width: 100%; height: auto; border-radius: 24px; border: 1px solid rgba(85,240,180,.24); box-shadow: 0 30px 90px rgba(0,0,0,.34); }
+.federation-art figcaption { margin-top: 12px; color: var(--muted); text-align: center; font-size: .94rem; }

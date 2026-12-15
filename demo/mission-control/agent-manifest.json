@@ -24,9 +24,9 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://sessions-pixel-benchmark-sol.trycloudflare.com",
-    "https://eng-advancement-jesus-table.trycloudflare.com",
-    "https://maine-crucial-confidence-hammer.trycloudflare.com"
+    "https://combined-long-sensors-cup.trycloudflare.com",
+    "https://challenge-tune-breath-olympics.trycloudflare.com",
+    "https://assignments-hosted-drunk-clause.trycloudflare.com"
   ],
   "peer_policy": {
     "mode": "closed",
@@ -59,15 +59,15 @@
     "imports": [
       {
         "reference": "bakery",
-        "url": "https://sessions-pixel-benchmark-sol.trycloudflare.com/golden_crust_bakery"
+        "url": "https://combined-long-sensors-cup.trycloudflare.com/golden_crust_bakery"
       },
       {
         "reference": "hotel",
-        "url": "https://eng-advancement-jesus-table.trycloudflare.com/harborlight_hotel"
+        "url": "https://challenge-tune-breath-olympics.trycloudflare.com/harborlight_hotel"
       },
       {
         "reference": "event",
-        "url": "https://maine-crucial-confidence-hammer.trycloudflare.com/marrow_point_events"
+        "url": "https://assignments-hosted-drunk-clause.trycloudflare.com/marrow_point_events"
       }
     ],
     "link_updates": {

@@ -6,22 +6,22 @@ export const MISSION_CONFIG = {
     {
       "key": "bakery",
       "label": "Golden Crust Bakery",
-      "origin": "https://sessions-pixel-benchmark-sol.trycloudflare.com",
-      "networkUrl": "https://sessions-pixel-benchmark-sol.trycloudflare.com/golden_crust_bakery",
+      "origin": "https://combined-long-sensors-cup.trycloudflare.com",
+      "networkUrl": "https://combined-long-sensors-cup.trycloudflare.com/golden_crust_bakery",
       "permission": "public catalog/quote reads after consent; preorder write stays on bakery origin"
     },
     {
       "key": "hotel",
       "label": "Harborlight Hotel",
-      "origin": "https://eng-advancement-jesus-table.trycloudflare.com",
-      "networkUrl": "https://eng-advancement-jesus-table.trycloudflare.com/harborlight_hotel",
+      "origin": "https://challenge-tune-breath-olympics.trycloudflare.com",
+      "networkUrl": "https://challenge-tune-breath-olympics.trycloudflare.com/harborlight_hotel",
       "permission": "public room/quote reads after consent; reservation write stays on hotel origin"
     },
     {
       "key": "event",
       "label": "Marrow Point Events",
-      "origin": "https://maine-crucial-confidence-hammer.trycloudflare.com",
-      "networkUrl": "https://maine-crucial-confidence-hammer.trycloudflare.com/marrow_point_events",
+      "origin": "https://assignments-hosted-drunk-clause.trycloudflare.com",
+      "networkUrl": "https://assignments-hosted-drunk-clause.trycloudflare.com/marrow_point_events",
       "permission": "public event/quote reads after consent; ticket write stays on event origin"
     }
   ],

@@ -2,11 +2,11 @@
   "version": 1,
   "network": "marrow_point_events",
   "front_man": "events_assistant",
-  "url": "https://maine-crucial-confidence-hammer.trycloudflare.com/marrow_point_events",
+  "url": "https://assignments-hosted-drunk-clause.trycloudflare.com/marrow_point_events",
   "capabilities": [
     "catalog",
     "quote",
     "demo_reservation"
   ],
-  "passport": "https://maine-crucial-confidence-hammer.trycloudflare.com/agent-passport.json"
+  "passport": "https://assignments-hosted-drunk-clause.trycloudflare.com/agent-passport.json"
 }

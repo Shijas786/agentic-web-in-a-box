@@ -3,21 +3,21 @@
   "note": "Experimental identity/permission/reputation extension. MVP Profile 0.3 conformance does not depend on this file.",
   "subject": {
     "network": "marrow_point_events",
-    "network_url": "https://maine-crucial-confidence-hammer.trycloudflare.com/marrow_point_events",
+    "network_url": "https://assignments-hosted-drunk-clause.trycloudflare.com/marrow_point_events",
     "front_agent": "events_assistant",
-    "origin": "https://maine-crucial-confidence-hammer.trycloudflare.com",
-    "identity": "did:web:maine-crucial-confidence-hammer.trycloudflare.com"
+    "origin": "https://assignments-hosted-drunk-clause.trycloudflare.com",
+    "identity": "did:web:assignments-hosted-drunk-clause.trycloudflare.com"
   },
   "issuer": {
     "name": "Agentic Web in a Box demo issuer",
     "version": "0.1.0",
     "self_attested": true
   },
-  "issued_at": "2026-12-15T02:06:23.309Z",
+  "issued_at": "2026-12-15T02:36:36.530Z",
   "artifact_integrity": {
     "algorithm": "sha256",
     "network_json_sha256": "623dc2fa2718d24bcd39cc4ff975c87570876328c67744f7c8fae2f6d2876327",
-    "agent_manifest_sha256": "401f56b8593ee599da76678b0c904c169e8647a0f60d3e7215c6e008441b4adc"
+    "agent_manifest_sha256": "5cea9ada0f9b7d016bc0e53468fd66d363e59612ce0298ff6938fbf947cb535f"
   },
   "permissions": {
     "inference": {
@@ -77,18 +77,18 @@
   },
   "proof": {
     "type": "EcdsaSecp256r1Signature2026",
-    "created": "2026-12-15T02:06:23.310Z",
+    "created": "2026-12-15T02:36:36.530Z",
     "proofPurpose": "artifact_integrity_self_attestation",
     "verificationMethod": {
       "type": "JsonWebKey2020",
       "publicKeyJwk": {
         "kty": "EC",
-        "x": "rtYqvor896BN_LP7-8NAFoVepT1Wusa07G0INug47II",
-        "y": "oSzZSthuwR5FNNfzUNooRpkDs_T2t2qLrEdMZvPW0eE",
+        "x": "0XSO-XaTrnxqUNPvPgc4TP4OS3W2zpYxVAs_Ee_d7bs",
+        "y": "0BjuL2y1R7XMgKy_54fpj143A5yEBFr19PibZRvyxHo",
         "crv": "P-256"
       }
     },
-    "signatureValue": "kAI5GzimR9p5PnxkOrcCN2dhbjL2EqqhKzqPlforPXsDazPFdGrgt-6ofl7Z9XxkTEFUvG68YbXmGBoLoO6w3w",
+    "signatureValue": "baGw2CcyRRSWQTBY8VQNCaptMHwxTcl5TdLx9FvkuxVcUGmTtW4pU94dgUR4cF8OH3O_7p0JMJ1qblpE1VPfoQ",
     "canonicalization": "sorted-json-keys/1"
   }
 }

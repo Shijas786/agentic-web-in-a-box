@@ -5,14 +5,17 @@
 <title>Lumen & Loam Studio — Garden design, consultations, and workshops</title>
 <meta name="description" content="A fictional independent garden design studio with consultations, workshop booking, a service catalog, contact form, and search. Owned scan fixture for Agentic Web in a Box.">
 <style>
-body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f7f3ea;color:#263326}header{padding:56px 7vw;background:linear-gradient(135deg,#183c2c,#688a55);color:white}nav{display:flex;gap:22px;margin-bottom:40px}nav a{color:white;text-decoration:none;font-weight:700}h1{font-size:clamp(3rem,7vw,6rem);letter-spacing:-.07em;line-height:.9;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:48px 7vw}.card,.panel{background:white;border:1px solid #e0d8c7;border-radius:24px;padding:24px;box-shadow:0 18px 50px #53634218}form{display:grid;gap:10px}input,select,textarea,button{font:inherit;padding:12px;border-radius:12px;border:1px solid #b9c6aa}button{background:#244f35;color:white;border:0;font-weight:800}.services{padding:0 7vw 48px}.services li{margin:10px 0}footer{padding:30px 7vw;background:#263326;color:white}</style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f7f3ea;color:#263326}header{padding:56px 7vw;background:linear-gradient(135deg,#183c2c,#688a55);color:white;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.75fr);gap:42px;align-items:center} .header-art{width:100%;border-radius:28px;box-shadow:0 24px 70px #0c1f1391;border:1px solid #ffffff42} @media(max-width:860px){header{grid-template-columns:1fr}}nav{display:flex;gap:22px;margin-bottom:40px}nav a{color:white;text-decoration:none;font-weight:700}h1{font-size:clamp(3rem,7vw,6rem);letter-spacing:-.07em;line-height:.9;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:48px 7vw}.card,.panel{background:white;border:1px solid #e0d8c7;border-radius:24px;padding:24px;box-shadow:0 18px 50px #53634218}form{display:grid;gap:10px}input,select,textarea,button{font:inherit;padding:12px;border-radius:12px;border:1px solid #b9c6aa} .header-copy{min-width:0}.header-copy>p{max-width:720px;font-size:1.15rem;line-height:1.5}.header-copy form{max-width:560px;padding:14px;border-radius:20px;background:#ffffff14;border:1px solid #ffffff30;backdrop-filter:blur(8px)}.header-copy input{background:#fffdF7} @media(max-width:900px){.grid{grid-template-columns:1fr}}button{background:#244f35;color:white;border:0;font-weight:800}.services{padding:0 7vw 48px}.services li{margin:10px 0}footer{padding:30px 7vw;background:#263326;color:white}</style>
 </head>
 <body>
 <header>
+<div class="header-copy">
 <nav><a href="#services">Services</a><a href="#booking">Book consultation</a><a href="#workshops">Workshops</a><a href="#contact">Contact</a></nav>
 <h1>Lumen & Loam Studio</h1>
 <p>Independent garden design studio for courtyard transformations, native planting plans, seasonal maintenance, and hands-on workshops.</p>
 <form action="/search" method="get" role="search"><label>Search services and workshops <input name="q" type="search" placeholder="native plants, balcony, irrigation"></label><button type="submit">Search</button></form>
+</div>
+<img class="header-art" src="assets/lumen-loam-garden.webp" alt="Courtyard garden designed by Lumen and Loam Studio" width="1200" height="800">
 </header>
 <section class="grid" id="services">
 <article class="card"><h2>Courtyard design</h2><p>Two-visit design package with measurements, planting palette, lighting plan, and maintenance guide.</p><strong>From $480</strong><a href="#booking">Book this service</a></article>

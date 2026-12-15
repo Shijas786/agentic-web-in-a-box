@@ -8,9 +8,9 @@
   "max_steps": 18,
   "max_execution_seconds": 90,
   "link_labels": {
-    "https://sessions-pixel-benchmark-sol.trycloudflare.com/golden_crust_bakery": "Golden Crust Bakery",
-    "https://eng-advancement-jesus-table.trycloudflare.com/harborlight_hotel": "Harborlight Hotel",
-    "https://maine-crucial-confidence-hammer.trycloudflare.com/marrow_point_events": "Marrow Point Events"
+    "https://combined-long-sensors-cup.trycloudflare.com/golden_crust_bakery": "Golden Crust Bakery",
+    "https://challenge-tune-breath-olympics.trycloudflare.com/harborlight_hotel": "Harborlight Hotel",
+    "https://assignments-hosted-drunk-clause.trycloudflare.com/marrow_point_events": "Marrow Point Events"
   },
   "commondefs": {
     "replacement_strings": {
@@ -38,9 +38,9 @@
       "instructions": "You are Weekend Mission Control. First call website_get_mission_state. For a multi-service goal, consult the exact relevant peer networks after consent. Delegate only public quote requests; do not create reservations through peers. Then call budget_auditor when peer evidence is available. Produce a concise consolidated plan with exact quotes, visible total, budget status, and what did not happen. {federation_rules}",
       "tools": [
         "website_get_mission_state",
-        "https://sessions-pixel-benchmark-sol.trycloudflare.com/golden_crust_bakery",
-        "https://eng-advancement-jesus-table.trycloudflare.com/harborlight_hotel",
-        "https://maine-crucial-confidence-hammer.trycloudflare.com/marrow_point_events",
+        "https://combined-long-sensors-cup.trycloudflare.com/golden_crust_bakery",
+        "https://challenge-tune-breath-olympics.trycloudflare.com/harborlight_hotel",
+        "https://assignments-hosted-drunk-clause.trycloudflare.com/marrow_point_events",
         "budget_auditor"
       ],
       "allow": {

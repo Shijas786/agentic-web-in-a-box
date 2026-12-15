@@ -80,13 +80,15 @@ The mission query asks for bakery breakfast, one hotel night, and an event for t
 
 The repository currently has a real multi-origin public proof served through Cloudflare quick tunnels:
 
-- Mission control: https://mighty-status-perth-shops.trycloudflare.com/
-- Bakery: https://sessions-pixel-benchmark-sol.trycloudflare.com/
-- Hotel: https://eng-advancement-jesus-table.trycloudflare.com/
-- Events: https://maine-crucial-confidence-hammer.trycloudflare.com/
-- Product platform: https://release-interval-pound-david.trycloudflare.com/
+- Mission control: https://florida-removing-fat-roughly.trycloudflare.com/
+- Bakery: https://combined-long-sensors-cup.trycloudflare.com/
+- Hotel: https://challenge-tune-breath-olympics.trycloudflare.com/
+- Events: https://assignments-hosted-drunk-clause.trycloudflare.com/
+- Product platform: https://articles-limitation-her-print.trycloudflare.com/
 
 These are distinct HTTPS origins and the federated mission was verified end to end across them. They are session-bound temporary tunnels, not final production hosting; replace them with durable origins before submission.
+
+Polish added after the first public proof: custom generated 3D artwork, GPU-encoded motion loops (NVENC H.264), improved owned-sample layout, business-specific hero media, and correct video MIME serving.
 
 Recent validation evidence:
 

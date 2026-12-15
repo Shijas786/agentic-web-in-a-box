@@ -1,10 +1,10 @@
 {
   "version": 1,
   "site": "Harborlight Hotel",
-  "manifest": "https://eng-advancement-jesus-table.trycloudflare.com/agent-manifest.json",
+  "manifest": "https://challenge-tune-breath-olympics.trycloudflare.com/agent-manifest.json",
   "networks": [
     "harborlight_hotel"
   ],
-  "passport": "https://eng-advancement-jesus-table.trycloudflare.com/agent-passport.json",
-  "updated_at": "2026-12-15T02:06:23.291Z"
+  "passport": "https://challenge-tune-breath-olympics.trycloudflare.com/agent-passport.json",
+  "updated_at": "2026-12-15T02:36:36.509Z"
 }

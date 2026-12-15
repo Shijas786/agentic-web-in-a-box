@@ -957,3 +957,21 @@ h1 em {
 .demo-note { color: var(--muted); }
 @media (max-width: 900px) { .live-demo-strip { grid-template-columns: repeat(2,1fr); } }
 @media (max-width: 560px) { .live-demo-strip { grid-template-columns: 1fr; } }
+
+/* Generated 3D brand artwork */
+.hero-cube {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(78%, 640px);
+  height: auto;
+  translate: -50% -50%;
+  opacity: .82;
+  filter: saturate(1.12) brightness(1.02) drop-shadow(0 0 42px rgba(85,240,180,.2));
+  mask-image: radial-gradient(circle, black 57%, transparent 73%);
+  animation: cubeDrift 9s ease-in-out infinite;
+  pointer-events: none;
+}
+.core-logo { filter: drop-shadow(0 14px 30px rgba(0,0,0,.42)); }
+@keyframes cubeDrift { 0%,100% { transform: rotate(-2deg) scale(.985); } 50% { transform: rotate(2deg) scale(1.025); } }
+@media (max-width: 680px) { .hero-cube { width: 96%; opacity: .74; } }

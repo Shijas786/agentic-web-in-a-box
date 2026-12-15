@@ -183,3 +183,22 @@ header .demo-note { color: rgba(255,255,255,.78); font-size: .95rem; font-weight
 .write-receipt code { font-size: .75rem; overflow-wrap: anywhere; }
 @keyframes writeIn { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
 @media (max-width: 640px) { .write-details dl, .write-receipt dl { grid-template-columns: 1fr; } }
+
+/* Generated 3D business artwork */
+header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 390px); gap: clamp(24px, 5vw, 58px); align-items: center; }
+.site-hero-copy { min-width: 0; }
+.site-hero-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 32px;
+  border: 1px solid rgba(255,255,255,.34);
+  box-shadow: 0 28px 80px rgba(0,0,0,.28);
+  transform: rotate(1.5deg);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.site-hero-art:hover { transform: rotate(0deg) scale(1.02); box-shadow: 0 34px 100px rgba(0,0,0,.34); }
+@media (max-width: 860px) { header { grid-template-columns: 1fr; } .site-hero-art { max-width: 460px; } }
+.site-hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.site-hero-badges span { border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 7px 10px; background: rgba(255,255,255,.12); color: rgba(255,255,255,.9); font-size: .82rem; font-weight: 850; backdrop-filter: blur(8px); }

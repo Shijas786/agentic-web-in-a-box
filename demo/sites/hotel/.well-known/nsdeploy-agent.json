@@ -2,11 +2,11 @@
   "version": 1,
   "network": "harborlight_hotel",
   "front_man": "hotel_assistant",
-  "url": "https://eng-advancement-jesus-table.trycloudflare.com/harborlight_hotel",
+  "url": "https://challenge-tune-breath-olympics.trycloudflare.com/harborlight_hotel",
   "capabilities": [
     "catalog",
     "quote",
     "demo_reservation"
   ],
-  "passport": "https://eng-advancement-jesus-table.trycloudflare.com/agent-passport.json"
+  "passport": "https://challenge-tune-breath-olympics.trycloudflare.com/agent-passport.json"
 }

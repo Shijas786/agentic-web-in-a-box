@@ -67,5 +67,5 @@ export const SITE = {
       ]
     }
   ],
-  "origin": "https://eng-advancement-jesus-table.trycloudflare.com"
+  "origin": "https://challenge-tune-breath-olympics.trycloudflare.com"
 };

@@ -79,5 +79,5 @@
     "passport": "./agent-passport.json",
     "well_known": "./.well-known/nsdeploy.json"
   },
-  "origin": "https://eng-advancement-jesus-table.trycloudflare.com"
+  "origin": "https://challenge-tune-breath-olympics.trycloudflare.com"
 }

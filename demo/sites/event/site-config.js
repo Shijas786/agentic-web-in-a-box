@@ -67,5 +67,5 @@ export const SITE = {
       ]
     }
   ],
-  "origin": "https://maine-crucial-confidence-hammer.trycloudflare.com"
+  "origin": "https://assignments-hosted-drunk-clause.trycloudflare.com"
 };

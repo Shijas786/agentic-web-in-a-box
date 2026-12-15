@@ -3,21 +3,21 @@
   "note": "Experimental identity/permission/reputation extension, not required for MVP Profile 0.3 conformance.",
   "subject": {
     "network": "weekend_mission_control",
-    "network_url": "https://mighty-status-perth-shops.trycloudflare.com/weekend_mission_control",
+    "network_url": "https://florida-removing-fat-roughly.trycloudflare.com/weekend_mission_control",
     "front_agent": "weekend_concierge",
-    "origin": "https://mighty-status-perth-shops.trycloudflare.com",
-    "identity": "did:web:mighty-status-perth-shops.trycloudflare.com"
+    "origin": "https://florida-removing-fat-roughly.trycloudflare.com",
+    "identity": "did:web:florida-removing-fat-roughly.trycloudflare.com"
   },
   "issuer": {
     "name": "Agentic Web in a Box demo issuer",
     "version": "0.1.0",
     "self_attested": true
   },
-  "issued_at": "2026-12-15T02:06:23.379Z",
+  "issued_at": "2026-12-15T02:33:44.167Z",
   "artifact_integrity": {
     "algorithm": "sha256",
-    "network_json_sha256": "10a7a61db0151eab5c4999b6c78d254116b551f378dcb965bb75fe7ffc204755",
-    "agent_manifest_sha256": "453bd485beb48cda2106df25ec9cde3b09404cc346e785f086ff18ece9409101"
+    "network_json_sha256": "baecfd1544be4751bf5a6df3a68875ffcee66ac76828956a8ab6d140d77a3f45",
+    "agent_manifest_sha256": "d76c29b101a1ba653ace58454a0cc709da2ff124c1fbf50fea506f909da64efa"
   },
   "permissions": {
     "inference": {
@@ -33,22 +33,22 @@
     "peers": [
       {
         "key": "bakery",
-        "url": "https://sessions-pixel-benchmark-sol.trycloudflare.com/golden_crust_bakery",
-        "origin": "https://sessions-pixel-benchmark-sol.trycloudflare.com",
+        "url": "https://combined-long-sensors-cup.trycloudflare.com/golden_crust_bakery",
+        "origin": "https://combined-long-sensors-cup.trycloudflare.com",
         "approval": "interactive consent before first contact",
         "data_class": "public quote request only"
       },
       {
         "key": "hotel",
-        "url": "https://eng-advancement-jesus-table.trycloudflare.com/harborlight_hotel",
-        "origin": "https://eng-advancement-jesus-table.trycloudflare.com",
+        "url": "https://challenge-tune-breath-olympics.trycloudflare.com/harborlight_hotel",
+        "origin": "https://challenge-tune-breath-olympics.trycloudflare.com",
         "approval": "interactive consent before first contact",
         "data_class": "public quote request only"
       },
       {
         "key": "event",
-        "url": "https://maine-crucial-confidence-hammer.trycloudflare.com/marrow_point_events",
-        "origin": "https://maine-crucial-confidence-hammer.trycloudflare.com",
+        "url": "https://assignments-hosted-drunk-clause.trycloudflare.com/marrow_point_events",
+        "origin": "https://assignments-hosted-drunk-clause.trycloudflare.com",
         "approval": "interactive consent before first contact",
         "data_class": "public quote request only"
       }
@@ -82,18 +82,18 @@
   },
   "proof": {
     "type": "EcdsaSecp256r1Signature2026",
-    "created": "2026-12-15T02:06:23.383Z",
+    "created": "2026-12-15T02:33:44.169Z",
     "proofPurpose": "artifact_integrity_self_attestation",
     "verificationMethod": {
       "type": "JsonWebKey2020",
       "publicKeyJwk": {
         "kty": "EC",
-        "x": "hrbCGdD-avvRKKS3IABq0Ejh7aTuaPnu4c4YSqk4fBA",
-        "y": "iM77HNnHHg1rPrFfZbhQXw5i4wUYDyaGaojYb_bvKyg",
+        "x": "Mp7TNOeeLz_RjBKp3u06gwqHE_GNfI_5xHAcA-oTtz8",
+        "y": "uqm7hFMtYT8U78PLHXejJyZyEx_Cxyl5joIwZJny4CU",
         "crv": "P-256"
       }
     },
-    "signatureValue": "JiiMwKPClpEFrBbelVmg-WxmkqB3G6XVeF1gCxtvE-zfxrPgG419V6uE5dOiMXEDTwWX4_L4_BC6SF3myv3ZDw",
+    "signatureValue": "3vZHXsZgJdAV2wAyVijEHewMD2Y3BheqvcMEcQ5JQHhlquwidQTJzK0Qq2ykKqWCwR-5tlJG1Nq1JZAPpDfv8Q",
     "canonicalization": "sorted-json-keys/1"
   }
 }
