@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Morning boxes, celebration cakes, and pickup catering baked in small batches.">
+  <title>Golden Crust Bakery</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%2346e0ac'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+  <style>:root{--accent:#b45309;--accent-strong:#b45309}</style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Independent agentic demo site</p>
+    <h1 data-site-brand>Golden Crust Bakery</h1>
+    <p data-site-tagline>Morning boxes, celebration cakes, and pickup catering baked in small batches.</p>
+    <p class="demo-note">Demo data only — no payment, email, or real-world fulfillment.</p>
+  </header>
+  <main>
+    <div class="layout">
+      <section aria-labelledby="catalog-heading">
+        <p class="eyebrow">Live page capabilities</p>
+        <h2 id="catalog-heading">Catalog</h2>
+        <div id="catalog-items" class="catalog-grid"></div>
+      </section>
+      <section aria-labelledby="reserve-heading">
+        <p class="eyebrow">Human-controlled write</p>
+        <h2 id="reserve-heading">Create a demo reservation</h2>
+        <form id="reservation-form">
+          <input type="hidden" id="item-id">
+          <label>Date <input id="date" type="date" required></label>
+          <label>boxes <input id="units" type="number" min="1" max="12" value="1" required></label>
+          <label>Guests <input id="guests" type="number" min="1" max="20" value="1" required></label>
+          <label>Name <input id="customer-name" autocomplete="name" required></label>
+          <label>Email <input id="email" type="email" autocomplete="email" required></label>
+          <p id="quote-preview" role="status"></p>
+          <button type="submit">Create demo reservation</button>
+        </form>
+        <p id="reservation-status" role="status"></p>
+      </section>
+    </div>
+    <section aria-labelledby="facts-heading">
+      <h2 id="facts-heading">Visit information</h2>
+      <ul id="site-facts"></ul>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <p class="eyebrow">Open Agentic Web runtime</p>
+      <h2 id="assistant-heading">Ask Golden Crust Bakery</h2>
+      <p class="assistant-note">The assistant runs in your browser. Peer sites receive nothing unless you approve a consent card. Irreversible demo writes require your explicit confirmation.</p>
+      <p id="assistant-status" role="status">Connecting the assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-tools">
+          <div data-ns-slot="agents"></div>
+          <details class="assistant-settings"><summary>AI model settings</summary><div data-ns-slot="settings"></div></details>
+        </div>
+        <div data-ns-slot="chat"></div>
+      </div>
+    </section>
+  </main>
+  <footer>Golden Crust Bakery · Agentic Web in a Box demo · artifacts: <a href="agent-manifest.json">manifest</a>, <a href="golden_crust_bakery.network.json">network JSON</a>, <a href="agent-passport.json">passport</a></footer>
+</body>
+</html>

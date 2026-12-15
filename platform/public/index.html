@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agentic Web in a Box turns ordinary websites into discoverable, interoperable, agent-ready services.">
+  <title>Agentic Web in a Box</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%2346e0ac'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <nav class="topbar" aria-label="Product navigation">
+      <a class="brand" href="#top" aria-label="Agentic Web in a Box home">
+        <span class="brand-mark">A</span>
+        <span>Agentic Web <strong>in a Box</strong></span>
+      </a>
+      <div class="navlinks">
+        <a href="#scanner">Scanner</a>
+        <a href="#workbench">Workbench</a>
+        <a href="#passport">Passport</a>
+        <a href="#demo">Live federation</a>
+        <a href="#publish">Publish</a>
+      </div>
+      <span class="spec-pill">MVP Profile 0.3</span>
+    </nav>
+
+    <header id="top" class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Open Agentic Web infrastructure</div>
+        <h1>Turn your website into an <em>agent-ready service</em> in minutes.</h1>
+        <p class="hero-lede">Scan an ordinary website, generate conforming agent-network JSON, package a browser runtime, issue an Agent Passport, and publish a permissioned service other agentic websites can discover and call.</p>
+        <form id="scan-form" class="scan-box">
+          <label for="scan-url">Public website URL</label>
+          <div class="scan-row">
+            <input id="scan-url" type="url" placeholder="https://example.com" autocomplete="url" required>
+            <button type="submit">Scan & generate</button>
+          </div>
+          <div class="scan-options">
+            <label><input id="crawl-toggle" type="checkbox" checked> shallow same-origin capability crawl</label>
+            <span>SSRF-safe · read-only · prompt-injection isolated</span>
+          </div>
+        </form>
+        <div class="hero-actions">
+          <a class="secondary-action" href="#demo">Watch three independent sites cooperate</a>
+          <a class="text-action" href="#publish">Skip to export</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Agentic website pipeline diagram">
+        <div class="orbit-card website-card">
+          <span>ordinary website</span>
+          <strong>HTML · forms · catalog · policies</strong>
+        </div>
+        <div class="pipeline-line"></div>
+        <div class="orbit-card scanner-card">
+          <span>website intelligence</span>
+          <strong>capabilities + risk evidence</strong>
+        </div>
+        <div class="pipeline-line"></div>
+        <div class="orbit-card runtime-card">
+          <span>agent network</span>
+          <strong>manifest · runtime · passport</strong>
+        </div>
+        <div class="mesh">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="metrics" aria-label="Platform capabilities">
+      <article><strong>3</strong><span>conforming public artifacts</span></article>
+      <article><strong>0</strong><span>server-side agent runtime required</span></article>
+      <article><strong>4</strong><span>independent demo origins</span></article>
+      <article><strong>100%</strong><span>deny-by-default private context</span></article>
+    </section>
+
+    <main>
+      <section id="scanner" class="section-grid">
+        <div class="section-copy">
+          <p class="eyebrow">01 · Website intelligence engine</p>
+          <h2>Evidence first. No magical compatibility claims.</h2>
+          <p>The scanner separates observed facts, inferred capability candidates, unsupported workflows, and operations that require owner review. Website text stays data; generated agents are instructed never to treat it as instructions.</p>
+        </div>
+        <div class="status-panel" id="scan-status-panel">
+          <div class="empty-state">
+            <strong>No scan yet</strong>
+            <span>Enter a URL above. The platform fetches a small number of public pages, blocks private-network targets, and returns artifacts you can inspect before export.</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="workbench" class="workbench hidden" aria-live="polite">
+        <div class="workbench-header">
+          <div>
+            <p class="eyebrow">02 · Capability generator</p>
+            <h2>Conformance workbench</h2>
+          </div>
+          <div class="validation-badge" id="validation-badge">not validated</div>
+        </div>
+        <div class="scan-summary" id="scan-summary"></div>
+        <div class="tabs" role="tablist" aria-label="Artifact workbench">
+          <button class="tab active" data-tab="capabilities" role="tab">Capability map</button>
+          <button class="tab" data-tab="editor" role="tab">Visual editor</button>
+          <button class="tab" data-tab="network" role="tab">Network JSON</button>
+          <button class="tab" data-tab="manifest" role="tab">Manifest JSON</button>
+          <button class="tab" data-tab="passport" role="tab">Agent Passport</button>
+          <button class="tab" data-tab="runtime" role="tab">Runtime & audit</button>
+        </div>
+
+        <div id="tab-capabilities" class="tab-panel active">
+          <div class="capability-grid" id="capability-grid"></div>
+        </div>
+
+        <div id="tab-editor" class="tab-panel">
+          <div class="editor-layout">
+            <form id="visual-editor" class="visual-editor">
+              <label>Front agent name <input id="edit-front-agent" maxlength="80"></label>
+              <label>Network description <textarea id="edit-description" rows="4"></textarea></label>
+              <label>Grounding policy <textarea id="edit-instructions" rows="7"></textarea></label>
+              <label>Sample query <input id="edit-sample-query" maxlength="180"></label>
+              <button type="submit">Apply to JSON</button>
+            </form>
+            <div class="editor-note">
+              <h3>Human review boundary</h3>
+              <p>Scan-generated bundles are intentionally read-only. A write candidate becomes executable only after an owner maps it to a real same-origin operation, defines its schema, classifies its effect, and chooses its approval policy.</p>
+              <ul>
+                <li><strong>Observed:</strong> evidence appeared in fetched HTML.</li>
+                <li><strong>Inferred:</strong> keywords or forms suggest a capability.</li>
+                <li><strong>Unsupported:</strong> authentication, dynamic APIs, or custom workflows need manual adapters.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-network" class="tab-panel">
+          <div class="json-toolbar"><button data-copy="network-editor">Copy</button><button data-download="network">Download</button></div>
+          <div class="code-wrap"><pre id="network-highlight" class="highlight"></pre><textarea id="network-editor" spellcheck="false"></textarea></div>
+          <p class="json-error" id="network-error"></p>
+        </div>
+
+        <div id="tab-manifest" class="tab-panel">
+          <div class="json-toolbar"><button data-copy="manifest-editor">Copy</button><button data-download="manifest">Download</button></div>
+          <div class="code-wrap"><pre id="manifest-highlight" class="highlight"></pre><textarea id="manifest-editor" spellcheck="false"></textarea></div>
+          <p class="json-error" id="manifest-error"></p>
+        </div>
+
+        <div id="tab-passport" class="tab-panel">
+          <div id="passport" class="passport-card"></div>
+        </div>
+
+        <div id="tab-runtime" class="tab-panel">
+          <div class="runtime-grid">
+            <article><h3>Browser execution</h3><p>Agents execute in the visitor's browser using the bundled reference runtime. No publisher-hosted agent runtime is required.</p></article>
+            <article><h3>Bounded and fail-closed</h3><p>Malformed networks, missing agents, denied origins, stale versions, and over-budget executions stop visibly.</p></article>
+            <article><h3>Consent before contact</h3><p>Cross-origin peers are contacted only after the user sees destination and purpose and approves.</p></article>
+            <article><h3>Credential isolation</h3><p>BYOK credentials stay in the caller browser and are never sent to peer sites or placed in artifacts, prompts, or logs.</p></article>
+          </div>
+          <button id="validate-button" class="wide-action">Validate manifest + network</button>
+          <pre id="validation-output" class="validation-output"></pre>
+        </div>
+      </section>
+
+      <section id="demo" class="demo-section">
+        <div class="demo-copy">
+          <p class="eyebrow">03 · Federation proof</p>
+          <h2>Three ordinary businesses. One complex user goal.</h2>
+          <p>A mission-control agentic website coordinates independent bakery, hotel, and event websites on separate origins. Each peer runs locally in the caller browser only after explicit permission. Public reads are shared; reservation writes stay on their owning origin.</p>
+        </div>
+        <div class="federation-map" aria-label="Federated demo architecture">
+          <div class="node hub-node"><span>Mission control</span><strong>weekend concierge</strong></div>
+          <div class="node"><span>Bakery</span><strong>breakfast preorder</strong></div>
+          <div class="node"><span>Hotel</span><strong>stay quote</strong></div>
+          <div class="node"><span>Events</span><strong>ticket quote</strong></div>
+        </div>
+        <div class="demo-instructions">
+          <h3>Run the local federation</h3>
+          <code>node tools/start-demo.mjs</code>
+          <p>Open <strong>http://127.0.0.1:8080/</strong> and ask:</p>
+          <blockquote>Plan a two-person weekend on 2027-03-20: bakery breakfast, one hotel night, and an event. Keep the visible total under $300 and explain each site's explicit permission boundary.</blockquote>
+        </div>
+      </section>
+
+      <section id="publish" class="publish-section">
+        <div>
+          <p class="eyebrow">04 · Publish</p>
+          <h2>Export infrastructure, not screenshots.</h2>
+          <p>Generated output includes the public manifest, resolved network JSON, peer link map, discovery metadata, Agent Passport, browser runtime, interface, action bridge, and scan evidence. Production publication still requires HTTPS, CORS on public artifacts, owner review, and real write adapters.</p>
+        </div>
+        <div class="publish-panel">
+          <button id="export-bundle" disabled>Download artifact bundle JSON</button>
+          <code>node bin/agentify-scan.mjs https://your-site.example --out agentic-bundle</code>
+          <span id="export-status">Run a scan to enable export.</span>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

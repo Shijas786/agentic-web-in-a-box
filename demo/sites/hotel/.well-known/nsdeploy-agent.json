@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "network": "harborlight_hotel",
+  "front_man": "hotel_assistant",
+  "url": "http://127.0.0.2:8082/harborlight_hotel",
+  "capabilities": [
+    "catalog",
+    "quote",
+    "demo_reservation"
+  ],
+  "passport": "http://127.0.0.2:8082/agent-passport.json"
+}

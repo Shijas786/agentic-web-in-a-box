@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "site": "Harborlight Hotel",
+  "manifest": "http://127.0.0.2:8082/agent-manifest.json",
+  "networks": [
+    "harborlight_hotel"
+  ],
+  "passport": "http://127.0.0.2:8082/agent-passport.json",
+  "updated_at": "2026-12-15T01:34:10.158Z"
+}

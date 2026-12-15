@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "golden_crust_bakery"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "passport_version": "agentic-web-passport/0.1-draft",
+  "note": "Experimental identity/permission/reputation extension. MVP Profile 0.3 conformance does not depend on this file.",
+  "subject": {
+    "network": "golden_crust_bakery",
+    "network_url": "http://localhost:8081/golden_crust_bakery",
+    "front_agent": "bakery_assistant",
+    "origin": "http://localhost:8081",
+    "identity": "did:web:localhost%3A8081"
+  },
+  "issuer": {
+    "name": "Agentic Web in a Box demo issuer",
+    "version": "0.1.0",
+    "self_attested": true
+  },
+  "issued_at": "2026-12-15T01:34:10.120Z",
+  "artifact_integrity": {
+    "algorithm": "sha256",
+    "network_json_sha256": "7ee654d4416285a63172b298547007d48c412a3d972ca06c4dbc9fde891c45d3",
+    "agent_manifest_sha256": "11f4e6db436dca544e257212b7cee9846b7ba39d9213c2ea0cd58a3368402b51"
+  },
+  "permissions": {
+    "inference": {
+      "default_router": "browser://mock",
+      "byok_allowed": true,
+      "credential_rule": "A user key never leaves the caller browser except to the user-selected inference router."
+    },
+    "private_context": {
+      "default": "deny",
+      "allowed_downstream_fields": [],
+      "allowed_upstream_fields": []
+    },
+    "peers": [],
+    "actions": [
+      {
+        "name": "get_site_state",
+        "effect": "read",
+        "approval": "none",
+        "data_class": "public catalog and policy facts"
+      },
+      {
+        "name": "quote_option",
+        "effect": "read",
+        "approval": "none",
+        "data_class": "public deterministic availability/price quote"
+      },
+      {
+        "name": "create_demo_reservation",
+        "effect": "irreversible",
+        "approval": "runtime human confirmation",
+        "data_class": "visitor-supplied identity details",
+        "remote_bridge": "not_shared"
+      }
+    ]
+  },
+  "reputation": {
+    "conformance": {
+      "profile": "worldwide-agentic-web-mvp/0.3",
+      "status": "self_attested",
+      "checks": [
+        "resolved JSON network",
+        "browser runtime bundled",
+        "deny-by-default private context",
+        "bounded execution",
+        "fail-closed validation"
+      ]
+    },
+    "provenance": {
+      "generator": "agentic-web-in-a-box/0.1.0",
+      "demo_vertical": "bakery"
+    },
+    "endorsements": [],
+    "revocation": {
+      "status": "active",
+      "mechanism": "remove or replace published artifacts"
+    }
+  }
+}
