@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "marrow_point_events"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

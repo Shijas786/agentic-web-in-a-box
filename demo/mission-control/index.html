@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mission-control demo coordinating independent agentic bakery, hotel, and event websites.">
+  <title>Weekend Mission Control · Agentic Web in a Box</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-copy">
+      <div class="product-mark"><img src="logo.svg" alt="" width="42" height="42"><span>Agentic Web <strong>in a Box</strong></span></div>
+      <p class="eyebrow">Open Agentic Web federation proof</p>
+      <h1>Weekend <em>Mission Control</em></h1>
+      <p>One user goal, three independent businesses, four browser origins, explicit consent at every boundary. The peer networks execute locally in this browser; their writes never leave their owning sites.</p>
+      <div class="badges"><span>zero-key scripted planner</span><span>BYOK compatible</span><span>deny-by-default private context</span></div>
+    </div>
+    <div class="mission-orbit" aria-hidden="true">
+      <div class="mission-core"><img src="logo.svg" alt="" width="72" height="72"><span>Mission control</span></div>
+      <div class="mission-ring ring-a"></div>
+      <div class="mission-ring ring-b"></div>
+      <div class="peer-orb orb-bakery">B<span>Bakery</span></div>
+      <div class="peer-orb orb-hotel">H<span>Hotel</span></div>
+      <div class="peer-orb orb-events">E<span>Events</span></div>
+      <div class="consent-line line-one"></div>
+      <div class="consent-line line-two"></div>
+      <div class="consent-line line-three"></div>
+    </div>
+  </header>
+  <main>
+    <section class="mission-brief">
+      <div>
+        <p class="eyebrow">Complex user task</p>
+        <h2>Plan the whole weekend, not just one booking.</h2>
+        <blockquote id="example-query"></blockquote>
+        <button id="use-example" type="button">Use this mission in the agent chat</button>
+      </div>
+      <div class="permission-panel">
+        <h3>Explicit permission boundaries</h3>
+        <ul id="peer-list"></ul>
+      </div>
+    </section>
+
+    <section class="assistant-section" aria-labelledby="assistant-heading">
+      <div class="assistant-intro">
+        <p class="eyebrow">Browser runtime</p>
+        <h2 id="assistant-heading">Run the federated mission</h2>
+        <p>Approve each peer card to let this browser fetch that peer's public manifest and network JSON. The peer's agents then run locally here. No peer receives an inference key, private context, or write authority.</p>
+        <p id="assistant-status" role="status">Connecting mission control…</p>
+      </div>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-tools">
+          <div data-ns-slot="agents"></div>
+          <details class="assistant-settings"><summary>AI model settings</summary><div data-ns-slot="settings"></div></details>
+        </div>
+        <div data-ns-slot="chat"></div>
+      </div>
+    </section>
+
+    <section class="artifact-section">
+      <h2>Public conformance artifacts</h2>
+      <div class="artifact-grid">
+        <a href="agent-manifest.json">agent-manifest.json</a>
+        <a href="weekend_mission_control.network.json">weekend_mission_control.network.json</a>
+        <a href="agent-passport.json">agent-passport.json</a>
+        <a href=".well-known/nsdeploy.json">.well-known/nsdeploy.json</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

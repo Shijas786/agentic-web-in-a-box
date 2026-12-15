@@ -1,0 +1,83 @@
+{
+  "brand": "Golden Crust Bakery Agent",
+  "generator": "agentic-web-in-a-box/0.1.0",
+  "networks": [
+    {
+      "name": "golden_crust_bakery",
+      "front_man": "bakery_assistant",
+      "hocon": "./golden_crust_bakery.network.json",
+      "description": "Public catalog, deterministic quote, and permission-checked demo reservation for Golden Crust Bakery.",
+      "tags": [
+        "agentic-web-in-a-box",
+        "independent-demo-site",
+        "bakery"
+      ],
+      "sample_queries": [
+        "What does Golden Crust Bakery offer?",
+        "Quote the first option for two guests next Friday.",
+        "What information do you need before creating a demo reservation?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://mock",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This independent service initiates no peer contact. Other sites may load it after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "golden_crust_bakery",
+    "front_man": "bakery_assistant",
+    "available": false,
+    "reason": "Static demo bundle; no public MCP facade is hosted."
+  },
+  "theme": {
+    "primary": "#b45309"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "golden_crust_bakery",
+        "front_man": "bakery_assistant",
+        "aliases": [
+          "golden_crust_bakery"
+        ],
+        "url": "golden_crust_bakery"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "quote_option",
+      "create_demo_reservation"
+    ]
+  },
+  "discovery": {
+    "passport": "./agent-passport.json",
+    "well_known": "./.well-known/nsdeploy.json"
+  },
+  "origin": "http://localhost:8081"
+}

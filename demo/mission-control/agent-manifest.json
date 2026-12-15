@@ -1,0 +1,97 @@
+{
+  "brand": "Weekend Mission Control",
+  "generator": "agentic-web-in-a-box/0.1.0",
+  "networks": [
+    {
+      "name": "weekend_mission_control",
+      "front_man": "weekend_concierge",
+      "hocon": "./weekend_mission_control.network.json",
+      "description": "Coordinates independent bakery, hotel, and event networks on one complex user task with explicit permissions.",
+      "tags": [
+        "agentic-web-in-a-box",
+        "federation-demo",
+        "mission-control"
+      ],
+      "sample_queries": [
+        "Plan a two-person weekend on 2027-03-20: bakery breakfast, one hotel night, and an event under $300.",
+        "What exactly is shared with each peer before I approve contact?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://mock",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://127.0.0.2:8082",
+    "http://[::1]:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only the three exact demo peer origins may be contacted, each after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "weekend_mission_control",
+    "front_man": "weekend_concierge",
+    "available": false,
+    "reason": "Static demo bundle; no public MCP facade is hosted."
+  },
+  "theme": {
+    "primary": "#46e0ac"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "weekend_mission_control",
+        "front_man": "weekend_concierge",
+        "aliases": [
+          "weekend_mission_control",
+          "weekend_concierge"
+        ],
+        "url": "weekend_mission_control"
+      }
+    ],
+    "imports": [
+      {
+        "reference": "bakery",
+        "url": "http://localhost:8081/golden_crust_bakery"
+      },
+      {
+        "reference": "hotel",
+        "url": "http://127.0.0.2:8082/harborlight_hotel"
+      },
+      {
+        "reference": "event",
+        "url": "http://[::1]:8083/marrow_point_events"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_mission_state"
+    ]
+  },
+  "discovery": {
+    "passport": "./agent-passport.json",
+    "well_known": "./.well-known/nsdeploy.json"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "network": "marrow_point_events",
+  "front_man": "events_assistant",
+  "url": "http://[::1]:8083/marrow_point_events",
+  "capabilities": [
+    "catalog",
+    "quote",
+    "demo_reservation"
+  ],
+  "passport": "http://[::1]:8083/agent-passport.json"
+}

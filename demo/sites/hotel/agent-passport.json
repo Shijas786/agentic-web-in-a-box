@@ -1,0 +1,78 @@
+{
+  "passport_version": "agentic-web-passport/0.1-draft",
+  "note": "Experimental identity/permission/reputation extension. MVP Profile 0.3 conformance does not depend on this file.",
+  "subject": {
+    "network": "harborlight_hotel",
+    "network_url": "http://127.0.0.2:8082/harborlight_hotel",
+    "front_agent": "hotel_assistant",
+    "origin": "http://127.0.0.2:8082",
+    "identity": "did:web:127.0.0.2%3A8082"
+  },
+  "issuer": {
+    "name": "Agentic Web in a Box demo issuer",
+    "version": "0.1.0",
+    "self_attested": true
+  },
+  "issued_at": "2026-12-15T01:34:10.158Z",
+  "artifact_integrity": {
+    "algorithm": "sha256",
+    "network_json_sha256": "7e483f611d2dcae5ffbd2c00c2588ec816dc99181c1ac24d2e5f0669f7c62774",
+    "agent_manifest_sha256": "89a3746975ca69033907d2e4f8cae66223acc13da1f78f9a8fb141f5dbb96595"
+  },
+  "permissions": {
+    "inference": {
+      "default_router": "browser://mock",
+      "byok_allowed": true,
+      "credential_rule": "A user key never leaves the caller browser except to the user-selected inference router."
+    },
+    "private_context": {
+      "default": "deny",
+      "allowed_downstream_fields": [],
+      "allowed_upstream_fields": []
+    },
+    "peers": [],
+    "actions": [
+      {
+        "name": "get_site_state",
+        "effect": "read",
+        "approval": "none",
+        "data_class": "public catalog and policy facts"
+      },
+      {
+        "name": "quote_option",
+        "effect": "read",
+        "approval": "none",
+        "data_class": "public deterministic availability/price quote"
+      },
+      {
+        "name": "create_demo_reservation",
+        "effect": "irreversible",
+        "approval": "runtime human confirmation",
+        "data_class": "visitor-supplied identity details",
+        "remote_bridge": "not_shared"
+      }
+    ]
+  },
+  "reputation": {
+    "conformance": {
+      "profile": "worldwide-agentic-web-mvp/0.3",
+      "status": "self_attested",
+      "checks": [
+        "resolved JSON network",
+        "browser runtime bundled",
+        "deny-by-default private context",
+        "bounded execution",
+        "fail-closed validation"
+      ]
+    },
+    "provenance": {
+      "generator": "agentic-web-in-a-box/0.1.0",
+      "demo_vertical": "hotel"
+    },
+    "endorsements": [],
+    "revocation": {
+      "status": "active",
+      "mechanism": "remove or replace published artifacts"
+    }
+  }
+}

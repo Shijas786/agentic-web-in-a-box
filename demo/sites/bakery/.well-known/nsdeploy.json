@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "site": "Golden Crust Bakery",
+  "manifest": "http://localhost:8081/agent-manifest.json",
+  "networks": [
+    "golden_crust_bakery"
+  ],
+  "passport": "http://localhost:8081/agent-passport.json",
+  "updated_at": "2026-12-15T01:34:10.121Z"
+}

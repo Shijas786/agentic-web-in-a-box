@@ -1,0 +1,83 @@
+{
+  "brand": "Marrow Point Events Agent",
+  "generator": "agentic-web-in-a-box/0.1.0",
+  "networks": [
+    {
+      "name": "marrow_point_events",
+      "front_man": "events_assistant",
+      "hocon": "./marrow_point_events.network.json",
+      "description": "Public catalog, deterministic quote, and permission-checked demo reservation for Marrow Point Events.",
+      "tags": [
+        "agentic-web-in-a-box",
+        "independent-demo-site",
+        "event"
+      ],
+      "sample_queries": [
+        "What does Marrow Point Events offer?",
+        "Quote the first option for two guests next Friday.",
+        "What information do you need before creating a demo reservation?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://mock",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This independent service initiates no peer contact. Other sites may load it after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "marrow_point_events",
+    "front_man": "events_assistant",
+    "available": false,
+    "reason": "Static demo bundle; no public MCP facade is hosted."
+  },
+  "theme": {
+    "primary": "#7c3aed"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "marrow_point_events",
+        "front_man": "events_assistant",
+        "aliases": [
+          "marrow_point_events"
+        ],
+        "url": "marrow_point_events"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "quote_option",
+      "create_demo_reservation"
+    ]
+  },
+  "discovery": {
+    "passport": "./agent-passport.json",
+    "well_known": "./.well-known/nsdeploy.json"
+  },
+  "origin": "http://[::1]:8083"
+}

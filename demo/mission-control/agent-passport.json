@@ -1,0 +1,83 @@
+{
+  "passport_version": "agentic-web-passport/0.1-draft",
+  "note": "Experimental identity/permission/reputation extension, not required for MVP Profile 0.3 conformance.",
+  "subject": {
+    "network": "weekend_mission_control",
+    "network_url": "http://127.0.0.1:8080/weekend_mission_control",
+    "front_agent": "weekend_concierge",
+    "origin": "http://127.0.0.1:8080",
+    "identity": "did:web:127.0.0.1%3A8080"
+  },
+  "issuer": {
+    "name": "Agentic Web in a Box demo issuer",
+    "version": "0.1.0",
+    "self_attested": true
+  },
+  "issued_at": "2026-12-15T01:34:10.251Z",
+  "artifact_integrity": {
+    "algorithm": "sha256",
+    "network_json_sha256": "63f753a02cd0948688f0d4febe36224054f0909d6f994ef33563f7f5c3c4d894",
+    "agent_manifest_sha256": "ec9a4ac885bbedcb22c380ba5d85296d0d599e23ba3ba321d66784b340627027"
+  },
+  "permissions": {
+    "inference": {
+      "default_router": "browser://mock",
+      "byok_allowed": true,
+      "credential_rule": "Peer sites never receive user inference credentials."
+    },
+    "private_context": {
+      "default": "deny",
+      "allowed_downstream_fields": [],
+      "allowed_upstream_fields": []
+    },
+    "peers": [
+      {
+        "key": "bakery",
+        "url": "http://localhost:8081/golden_crust_bakery",
+        "origin": "http://localhost:8081",
+        "approval": "interactive consent before first contact",
+        "data_class": "public quote request only"
+      },
+      {
+        "key": "hotel",
+        "url": "http://127.0.0.2:8082/harborlight_hotel",
+        "origin": "http://127.0.0.2:8082",
+        "approval": "interactive consent before first contact",
+        "data_class": "public quote request only"
+      },
+      {
+        "key": "event",
+        "url": "http://[::1]:8083/marrow_point_events",
+        "origin": "http://[::1]:8083",
+        "approval": "interactive consent before first contact",
+        "data_class": "public quote request only"
+      }
+    ],
+    "actions": [
+      {
+        "name": "get_mission_state",
+        "effect": "read",
+        "approval": "none",
+        "data_class": "public demo metadata"
+      }
+    ]
+  },
+  "reputation": {
+    "conformance": {
+      "profile": "worldwide-agentic-web-mvp/0.3",
+      "status": "self_attested",
+      "checks": [
+        "exact peer network resolution",
+        "consent before contact",
+        "caller-controlled inference",
+        "deny-by-default private context",
+        "bounded composition"
+      ]
+    },
+    "endorsements": [],
+    "revocation": {
+      "status": "active",
+      "mechanism": "remove or replace published artifacts"
+    }
+  }
+}
