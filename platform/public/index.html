@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Agentic Web in a Box turns ordinary websites into discoverable, interoperable, agent-ready services.">
   <title>Agentic Web in a Box</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%2346e0ac'/%3E%3C/svg%3E">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
+  <div class="cursor-glow" aria-hidden="true"></div>
   <div class="shell">
     <nav class="topbar" aria-label="Product navigation">
       <a class="brand" href="#top" aria-label="Agentic Web in a Box home">
-        <span class="brand-mark">A</span>
+        <img class="brand-logo" src="logo.svg" alt="" width="38" height="38">
         <span>Agentic Web <strong>in a Box</strong></span>
       </a>
       <div class="navlinks">
@@ -47,23 +48,24 @@
           <a class="text-action" href="#publish">Skip to export</a>
         </div>
       </div>
-      <div class="hero-visual" aria-label="Agentic website pipeline diagram">
-        <div class="orbit-card website-card">
-          <span>ordinary website</span>
-          <strong>HTML · forms · catalog · policies</strong>
-        </div>
-        <div class="pipeline-line"></div>
-        <div class="orbit-card scanner-card">
-          <span>website intelligence</span>
-          <strong>capabilities + risk evidence</strong>
-        </div>
-        <div class="pipeline-line"></div>
-        <div class="orbit-card runtime-card">
-          <span>agent network</span>
-          <strong>manifest · runtime · passport</strong>
-        </div>
-        <div class="mesh">
-          <span></span><span></span><span></span>
+      <div class="hero-visual" data-tilt aria-label="Animated agentic website pipeline diagram">
+        <div class="aurora aurora-one"></div>
+        <div class="aurora aurora-two"></div>
+        <div class="orbit-ring ring-one"></div>
+        <div class="orbit-ring ring-two"></div>
+        <div class="orbit-ring ring-three"></div>
+        <img class="core-logo" src="logo.svg" alt="" width="96" height="96">
+        <div class="scan-beam"></div>
+        <div class="floating-chip chip-site"><span>ordinary website</span><strong>HTML · forms · catalog</strong></div>
+        <div class="floating-chip chip-scan"><span>intelligence</span><strong>evidence + risk map</strong></div>
+        <div class="floating-chip chip-network"><span>agent network</span><strong>manifest · runtime · passport</strong></div>
+        <div class="signal-node node-a"></div>
+        <div class="signal-node node-b"></div>
+        <div class="signal-node node-c"></div>
+        <div class="hero-terminal" aria-hidden="true">
+          <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+          <code>scan → validate → publish</code>
+          <small>0 keys required for the federation proof</small>
         </div>
       </div>
     </header>

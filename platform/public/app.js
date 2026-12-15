@@ -294,4 +294,62 @@ function wireUi() {
   });
 }
 
+function wireVisualPolish() {
+  const glow = $(".cursor-glow");
+  if (glow) {
+    window.addEventListener("pointermove", (event) => {
+      document.documentElement.style.setProperty("--mx", `${event.clientX}px`);
+      document.documentElement.style.setProperty("--my", `${event.clientY}px`);
+    }, { passive: true });
+  }
+  const tilt = $("[data-tilt]");
+  if (tilt && matchMedia("(pointer: fine)").matches) {
+    tilt.addEventListener("pointermove", (event) => {
+      const rect = tilt.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      tilt.style.setProperty("--ry", `${x * 7}deg`);
+      tilt.style.setProperty("--rx", `${y * -7}deg`);
+    });
+    tilt.addEventListener("pointerleave", () => {
+      tilt.style.setProperty("--rx", "0deg");
+      tilt.style.setProperty("--ry", "0deg");
+    });
+  }
+  const revealTargets = [
+    ...$$(".metrics article"), ...$$(".section-copy"), ...$$(".status-panel"), ...$$(".workbench"),
+    ...$$(".demo-copy"), ...$$(".federation-map"), ...$$(".demo-instructions"), ...$$(".publish-section > div"),
+  ];
+  revealTargets.forEach((el) => el.classList.add("reveal"));
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.16 });
+  revealTargets.forEach((el) => observer.observe(el));
+  const metricObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const el = entry.target;
+      metricObserver.unobserve(el);
+      const suffix = el.textContent.includes("%") ? "%" : "";
+      const target = Number(el.textContent.replace(/\D/g, ""));
+      if (!Number.isFinite(target)) continue;
+      const started = performance.now();
+      const tick = (now) => {
+        const progress = Math.min((now - started) / 900, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = `${Math.round(target * eased)}${suffix}`;
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  }, { threshold: 0.4 });
+  $$(".metrics strong").forEach((el) => metricObserver.observe(el));
+}
+
 wireUi();
+wireVisualPolish();
