@@ -54,6 +54,12 @@ function spawnService(command, args) {
 }
 process.on("exit", () => children.forEach((child) => child.kill("SIGTERM")));
 
+// Public deployment builds rewrite these generated artifacts for their exact
+// Netlify origins. Rebuild the local federation first so this regression test
+// is independent of whichever deployment artifacts happen to be in the tree.
+await run(process.execPath, ["tools/build-demo.mjs"], { quiet: true });
+await run(process.execPath, ["tools/build-mission-control.mjs"], { quiet: true });
+
 if (!(await up("http://127.0.0.1:8080/"))) {
   spawnService(process.execPath, ["tools/start-demo.mjs"]);
 }

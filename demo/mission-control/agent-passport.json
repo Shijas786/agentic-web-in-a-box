@@ -13,7 +13,7 @@
     "version": "0.1.0",
     "self_attested": true
   },
-  "issued_at": "2026-12-15T09:24:44.664Z",
+  "issued_at": "2026-12-15T10:10:40.527Z",
   "artifact_integrity": {
     "algorithm": "sha256",
     "network_json_sha256": "d21ef00f3362f17a177a452c24369ba35f9f454e181c594fb3d54ad726757912",
@@ -82,18 +82,18 @@
   },
   "proof": {
     "type": "EcdsaSecp256r1Signature2026",
-    "created": "2026-12-15T09:24:44.666Z",
+    "created": "2026-12-15T10:10:40.530Z",
     "proofPurpose": "artifact_integrity_self_attestation",
     "verificationMethod": {
       "type": "JsonWebKey2020",
       "publicKeyJwk": {
         "kty": "EC",
-        "x": "eNMpN2cShlPuT8qWOQRYp3MfMbZ7eFT354rHdCw_lJU",
-        "y": "JxbWa9Sd04jW8GTcCneeR05wj7cXQOObQw3qmiQB1y4",
+        "x": "nxc8NaxS6dxFAMc2mNyqLCblqSSFqARMgs6fcDfwdsQ",
+        "y": "TX9-oSWxGPnO-9Ce5IM_grox_dysjKnm6mH6znYdL38",
         "crv": "P-256"
       }
     },
-    "signatureValue": "_XwKVlfeQixGjg4FHXlzywNru0_H4iQw05L1j7-aBCwyhhkC2M2fJoVZku9dJsN8KyJBQOgY_k8MB7cDdPM_Mg",
+    "signatureValue": "T7noQzX0Po_cW_Tcz8J8TKV4-eppCvlWaN5gfESHmKwVKvn4LNRMqr0DfiGfqbcs_ptYyl2Z59u9CyGzRDen8w",
     "canonicalization": "sorted-json-keys/1"
   }
 }

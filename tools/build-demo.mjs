@@ -326,6 +326,14 @@ function networkFor(site) {
   };
 }
 
+function netlifyFiles(frameHub = true) {
+  const frameAncestors = frameHub ? `'self' ${DEMO_ORIGINS.hub}` : "'none'";
+  return {
+    redirects: "/.well-known/* /well-known/:splat 200!\n",
+    headers: `/*\n  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self' https: http:; worker-src 'self' blob:; frame-src 'self' https: http:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors ${frameAncestors}\n  Access-Control-Allow-Origin: *\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=()\n`,
+  };
+}
+
 function manifestFor(site, origin) {
   return {
     brand: `${site.brand} Agent`,
@@ -490,6 +498,10 @@ async function buildSite(site) {
     capabilities: ["catalog", "quote", "demo_reservation"],
     passport: `${origin}/agent-passport.json`,
   });
+  await cp(path.join(dir, ".well-known"), path.join(dir, "well-known"), { recursive: true });
+  const netlify = netlifyFiles(true);
+  await writeFile(path.join(dir, "_redirects"), netlify.redirects);
+  await writeFile(path.join(dir, "_headers"), netlify.headers);
   await writeJson(path.join(dir, "bridge", "agent-manifest.json"), bridgeManifest(site));
   await writeJson(path.join(dir, "bridge", "capabilities.json"), {
     version: 1,

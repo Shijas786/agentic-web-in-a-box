@@ -20,6 +20,7 @@ The included public federation proof shows why this matters: independent bakery,
 - **Conformance-first:** generated artifacts are validated with the browser runtime kernel before export.
 - **Consent and safety are visible:** users see every cross-origin contact before it happens; a write-boundary laboratory shows exactly which actions peers cannot invoke.
 - **Evidence over hallucination:** capabilities are tagged as observed, inferred, unsupported, or requiring human configuration, with extracted DOM evidence available for inspection.
+- **Owner-approved form conversion:** forms become executable only when the owning site explicitly opts in with `data-agentic-action`; the generated action stays same-origin, schema-validated, browser-confirmed, and receipted.
 - **Real permission boundary demo:** bakery/hotel/event quote reads federate after consent, while reservation writes execute only after human confirmation on the owning origin and produce an audit receipt with a payload hash.
 - **Signed Agent Passport:** generated passports include ECDSA P-256 artifact-integrity proofs and browser-visible verification badges. This is experimental self-attestation, not a trust-root claim.
 - **Classic minimal product interface:** the scanner workbench uses a neutral editorial visual system focused on evidence, artifacts, validation, and export rather than decorative demo chrome.
@@ -28,28 +29,30 @@ The included public federation proof shows why this matters: independent bakery,
 
 ## Public demo
 
-Current session-bound public demo origins:
+Durable public Netlify origins:
 
-- Mission control: https://florida-removing-fat-roughly.trycloudflare.com/
-- Bakery: https://combined-long-sensors-cup.trycloudflare.com/
-- Hotel: https://challenge-tune-breath-olympics.trycloudflare.com/
-- Events: https://assignments-hosted-drunk-clause.trycloudflare.com/
-- Product platform: https://articles-limitation-her-print.trycloudflare.com/
+- Scanner/workbench platform: https://awiab-platform-dec15.netlify.app/
+- Generated live form-action proof: https://awiab-sample-dec15.netlify.app/
+- Mission control: https://awiab-hub-dec15.netlify.app/
+- Bakery: https://awiab-bakery-dec15.netlify.app/
+- Hotel: https://awiab-hotel-dec15.netlify.app/
+- Events: https://awiab-event-dec15.netlify.app/
 
-These are Cloudflare quick tunnels tied to the active demo session. They prove real multi-origin public interoperability, but final submission should replace them with durable production HTTPS origins.
+The same origins are recorded with deploy IDs in `docs/public-deployment.json`. Public validation passed across both product layers: the serverless scanner/workbench showed conformance checks passing, 4 capability candidates, 18 evidence nodes, signed-passport verification, and compiled owner-approved actions; the generated public sample executed `reserve_workshop_seat` in-browser after explicit review and received durable Netlify Blobs receipt `WS-8ECBEE1366` with `persisted: true`; federation completed with three explicit consent approvals, a `$248.00` grounded plan under the `$300.00` budget, 3/3 write-boundary checks good, and no browser console errors.
 
 ## Demo flow for the two-minute video
 
 1. Show the classic minimal landing page and scan a suitable public website.
-2. Open the interactive evidence map and highlight the evidence behind a capability.
-3. Show network JSON, manifest, validation pass, signed passport badge, and export.
+2. Load the owned sample scan, open the interactive evidence map, and highlight the evidence behind a capability.
+3. Show compiled owner-approved form actions, network JSON, manifest, validation pass, signed passport badge, and regenerated export.
 4. Switch to public Weekend Mission Control.
 5. Run the complex mission and approve each peer consent card.
 6. Show bakery, hotel, and event agents returning grounded quotes in one $248 plan under the $300 budget.
 7. Inspect public bridge permissions and show that irreversible writes are not exposed to peers.
 8. On the bakery origin, confirm one local demo reservation and show the audit receipt.
-9. End on the boundary statement: no preorder, reservation, ticket, private context, or key crossed an origin.
+9. Show the generated same-origin form action proof and receipt.
+10. End on the boundary statement: no preorder, reservation, ticket, private context, or key crossed an origin.
 
 ## Draft short description
 
-Agentic Web in a Box turns ordinary websites into discoverable, interoperable, agent-ready services. It scans public website structure, generates conforming capability/network JSON, packages a browser runtime, and adds a signed experimental Agent Passport and discovery metadata. A public four-origin demo shows independent bakery, hotel, and event agents cooperating on one permissioned weekend-planning task: quote-only capabilities cross boundaries after explicit consent, while writes and private context remain on each owning site.
+Agentic Web in a Box turns ordinary websites into discoverable, interoperable, agent-ready services. It scans public website structure, generates conforming capability/network JSON, compiles explicitly owner-approved form actions, packages a browser runtime, and adds a signed experimental Agent Passport and discovery metadata. A public four-origin demo shows independent bakery, hotel, and event agents cooperating on one permissioned weekend-planning task: quote-only capabilities cross boundaries after explicit consent, while writes and private context remain on each owning site.

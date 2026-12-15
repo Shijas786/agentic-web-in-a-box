@@ -172,6 +172,9 @@ async function main() {
   }));
   await writeJson(path.join(DIR, ".well-known", "nsdeploy.json"), { version: 1, site: "Weekend Mission Control", manifest: `${ORIGIN}/agent-manifest.json`, networks: [NETWORK], passport: `${ORIGIN}/agent-passport.json`, updated_at: new Date().toISOString() });
   await writeJson(path.join(DIR, ".well-known", "nsdeploy-agent.json"), { version: 1, network: NETWORK, front_man: FRONT, url: `${ORIGIN}/${NETWORK}`, capabilities: ["multi_site_planning", "budget_audit", "permissioned_peer_delegation"], passport: `${ORIGIN}/agent-passport.json` });
+  await cp(path.join(DIR, ".well-known"), path.join(DIR, "well-known"), { recursive: true });
+  await writeFile(path.join(DIR, "_redirects"), "/.well-known/* /well-known/:splat 200!\n");
+  await writeFile(path.join(DIR, "_headers"), `/*\n  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self' https: http:; worker-src 'self' blob:; frame-src 'self' https: http:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'\n  Access-Control-Allow-Origin: *\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=()\n`);
   console.log(`Built mission control in ${DIR}`);
 }
 

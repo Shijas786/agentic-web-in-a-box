@@ -9,6 +9,11 @@
     "demo": "npm run build:demo && node tools/start-demo.mjs",
     "platform": "node platform/server.mjs",
     "test:e2e": "node tests/e2e-local.mjs",
-    "deploy:netlify": "node tools/deploy-netlify.mjs"
+    "deploy:netlify": "node tools/deploy-netlify.mjs",
+    "deploy:platform-netlify": "node tools/deploy-platform-netlify.mjs",
+    "deploy:sample-netlify": "node tools/deploy-sample-netlify.mjs"
+  },
+  "devDependencies": {
+    "@netlify/blobs": "^11.1.13"
   }
 }

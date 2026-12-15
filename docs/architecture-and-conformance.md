@@ -1,6 +1,6 @@
 # Agentic Web in a Box — architecture and MVP Profile 0.3 conformance
 
-Verified against the public challenge page on 2026-12-15. The Devpost deadline is **January 11, 2027 at 16:00 UTC** (shown as Jan 11, 2027, 8:00 AM PST / 9:30 PM IST). The rules require a public open agentic website containing a public conforming `.json`, a browser runtime, a user/agent interface, optional LLM-key configuration, interaction with the website and optionally other agentic websites, a text description, screenshots, and a non-AI-generated entrant-explained video under two minutes.
+Verified against the public challenge materials on 2026-12-15. The Devpost deadline is **January 11, 2027 at 16:00 UTC** (9:30 PM IST). The rules require a public open agentic website containing a public conforming `.json`, a browser runtime, a user/agent interface, optional LLM-key configuration, interaction with the website and optionally other agentic websites, a text description, screenshots, and a non-AI-generated entrant-explained video under two minutes.
 
 ## Product thesis
 
@@ -8,100 +8,112 @@ Verified against the public challenge page on 2026-12-15. The Devpost deadline i
 
 Agentic Web in a Box is developer infrastructure, not a chatbot shell. It has six layers:
 
-1. **Website intelligence engine** — safely scans a public URL or supplied HTML, crawls a bounded set of same-origin pages, extracts forms/buttons/links/headings/contact clues, and produces evidence-tagged capability candidates.
-2. **Capability generator** — converts scan evidence into a Neuro SAN/Open Agentic Web network JSON, `agent-manifest.json`, `links.json`, discovery metadata, and an experimental Agent Passport.
-3. **Workbench** — visual inspector plus raw JSON editors with syntax highlighting, validation errors, copy, download, and bundle export.
-4. **Browser runtime** — the Apache-2.0 reference browser runtime, copied unchanged apart from packaging, executes the generated network, validates tools, applies consent-before-contact, denies private context by default, records execution traces, and supports BYOK routers.
-5. **Action bridge** — a same-origin bridge exposes explicitly selected actions. Generated scan bundles expose only the immutable public snapshot. The federation demo exposes read/quote actions cross-origin while keeping reservation writes on each owning origin.
-6. **Agent Passport** — an experimental signed-identity/trust extension. It is useful product surface but is **not required by MVP Profile 0.3** and is not represented as spec functionality.
+1. **Website intelligence engine** — safely scans a public URL or supplied HTML, crawls a bounded set of same-origin pages, extracts forms/buttons/links/headings/contact clues, strips dangerous Unicode control characters from extracted evidence, and produces evidence-tagged capability candidates.
+2. **Capability generator** — converts scan evidence into a Neuro SAN/Open Agentic Web network JSON, `agent-manifest.json`, `links.json`, discovery metadata, and an experimental signed Agent Passport.
+3. **Owner-approved form compiler** — compiles only forms explicitly marked by the site owner with `data-agentic-action` into schema-validated same-origin actions. Ordinary forms remain review candidates and never become executable merely because they were scanned.
+4. **Workbench** — visual inspector plus raw JSON editors with syntax highlighting, validation errors, copy, download, passport verification, and regenerated bundle export.
+5. **Browser runtime** — a modified copy of the Apache-2.0 reference runtime executes generated networks, validates tools, applies consent-before-contact, denies private context by default, bounds execution, records traces, supports BYOK routers, and requires browser-owned human confirmation before write/irreversible actions.
+6. **Action bridge** — read-only public snapshot/quote actions may be exposed cross-origin. Reservation/order/contact writes remain local to the owning origin and are not bridge-shared in the federation demo.
 
 ## Current implementation boundary
 
-This PR intentionally implements the smallest credible end-to-end reference first:
-
-- Scan-generated sites are **read-only**. Write capabilities are candidates requiring human review.
-- The federated demo uses deterministic catalog data and a deterministic scripted planner so the interoperability proof runs with zero keys. BYOK remains available in the runtime settings.
-- Website scanning is shallow, bounded, and static. It does not claim universal compatibility with JavaScript-heavy or authenticated websites.
-- Peer cooperation is demonstrated on four distinct loopback origins: mission control (`127.0.0.1:8080`), bakery (`localhost:8081`), hotel (`127.0.0.2:8082`), and events (`[::1]:8083`).
+- Scanning is shallow, bounded, and static. JavaScript-rendered and authenticated workflows are unsupported unless represented in fetched HTML.
+- Scan-generated sites are not universally compatible with arbitrary websites. The credible conversion path is: scan → evidence review → explicit owner opt-in form action → same-origin deployment → browser confirmation → receipt.
+- The owned sample business fixture demonstrates the full form-to-action path with three owner-opt-in forms. The workshop write path is validated end to end in `npm run test:e2e`.
+- Demo write endpoints are intentionally simulated challenge infrastructure. They persist receipt records without storing personal payload fields and honor idempotency keys generated by the runtime. They are not payment, email, authentication, or real fulfillment systems.
+- Mission Control uses a deterministic scripted planner only for `browser://mock`/zero-key mode. A real BYOK client now follows the real router path instead of the scripted planner.
+- Peer cooperation is demonstrated on four distinct origins. Local origins are `127.0.0.1:8080`, `localhost:8081`, `127.0.0.2:8082`, and `[::1]:8083`. Durable public origins are live at `https://awiab-hub-dec15.netlify.app/`, `https://awiab-bakery-dec15.netlify.app/`, `https://awiab-hotel-dec15.netlify.app/`, and `https://awiab-event-dec15.netlify.app/`, with deploy IDs in `docs/public-deployment.json`. The scanner/workbench is public at `https://awiab-platform-dec15.netlify.app/`; the generated live form-action proof is public at `https://awiab-sample-dec15.netlify.app/`.
 
 ## Specification conformance matrix
 
-| Requirement / behavior | Status | Evidence in this repo |
+| Requirement / behavior | Status | Evidence |
 | --- | --- | --- |
-| Public JSON describes an agent network and capabilities | Implemented | `demo/*/agent-manifest.json`, `demo/*/*.network.json`; generated in `src/scanner.mjs` |
-| Browser runtime runs the network | Implemented | copied reference runtime in `runtime/` and per-site `demo/*/runtime/` |
-| User interface for the network | Implemented | `platform/public/`, `demo/mission-control/index.html`, demo sites |
-| Optional LLM/key configuration | Implemented by runtime | runtime BYOK settings; no key required for deterministic demo |
-| Agent network interacts with its own website | Implemented | action bridge and `get_site_state` / `quote_option` actions |
-| Network can interact with other agentic websites | Implemented | mission control calls bakery/hotel/event peers after consent |
-| Consent before contacting a peer | Implemented by runtime | visible consent cards in `docs/screenshots/mission-flow.png` |
-| Private context denied to peer requests by default | Implemented by runtime | peer requests contain public task text; passport notes deny-by-default policy |
-| Explicit action permissions / irreversible write isolation | Partially implemented | writes exist only on owning origin and are not bridge-shared; richer owner UX is roadmap |
-| Public conforming deployment URL | Not yet implemented | local demo works; public tunnel/hosting is next milestone |
-| Public discovery metadata | Implemented locally | `.well-known/nsdeploy.json`, `.well-known/nsdeploy-agent.json`, `links.json` |
-| Capability JSON visual/raw editors | Implemented | platform workbench with validation and export |
-| Execution trace / audit evidence | Implemented by runtime | runtime trace graph/export; scripted run leaves structured events |
-| Human approval checkpoint for peer contact | Implemented | consent cards |
-| Human approval checkpoint before irreversible writes | Partially implemented | write isolation is explicit, but owner-configurable approval UX is roadmap |
-| Agent Passport | Experimental extension | `agent-passport.json`; not part of MVP Profile 0.3 |
-| Universal website conversion | Explicitly not claimed | scan report separates evidence, inference, unsupported/manual review states |
+| Public JSON describes an agent network and capabilities | Implemented | generated and demo `agent-manifest.json` / `*.network.json` |
+| Browser runtime runs the network | Implemented | modified reference runtime in `runtime/` and per-site copies |
+| User interface for the network | Implemented | product workbench, Mission Control, demo sites |
+| Optional LLM/key configuration | Implemented by runtime | BYOK profile flow; scripted planner is limited to mock mode |
+| Agent network interacts with its own website | Implemented | local actions, owner-approved native form actions, demo catalog actions |
+| Network can interact with other agentic websites | Implemented and publicly validated | Mission Control calls bakery/hotel/event peers after consent on four Netlify HTTPS origins |
+| Consent before contacting a peer | Implemented | runtime consent cards; E2E observes 3 approvals |
+| Cross-origin artifact redirect is a new trust decision | Fail-closed implemented | cross-origin redirect stops with visible error |
+| Private context denied to peer requests by default | Implemented by runtime | peer policy and sly-data filters |
+| Explicit action permissions / irreversible write isolation | Implemented in demo | write actions local-only; not present in bridge catalog |
+| Human approval before writes | Implemented | runtime now confirms write and irreversible actions, not only irreversible ones |
+| Owner-approved scan-to-action compilation | Implemented for explicit opt-in forms | `data-agentic-action`; validated workshop write proof |
+| Public conforming deployment URL | Implemented and validated | `docs/public-deployment.json`; public federation passed with 3 approvals and $248 total |
+| Public discovery metadata | Implemented | `.well-known/nsdeploy.json`, `.well-known/nsdeploy-agent.json`, `links.json` |
+| Capability JSON visual/raw editors | Implemented | platform workbench with validation and regenerated export |
+| Execution trace / audit evidence | Implemented by runtime | trace graph plus receipts containing request IDs/outcome evidence |
+| Stop invalid network | Implemented | duplicate/missing references rejected by validator tests |
+| Stop composition cycle / over-budget / denied origin | Runtime controls implemented and unit-tested | cycle key checks, peer budgets, manifest peer policy |
+| Agent Passport | Experimental extension | ECDSA P-256 self-attested proof; not a trust root |
+| Universal website conversion | Explicitly not claimed | scanner separates evidence, inference, unsupported/manual review states |
 
 ## Security model
 
-- `safe-fetch` accepts only public HTTP(S) URLs, validates redirects, bounds response size/time, resolves DNS, and rejects loopback/private/link-local/multicast destinations.
-- Website HTML is evidence data, never executable instruction input. Scanner output is treated as untrusted.
+- `safe-fetch` accepts only public HTTP(S) URLs, rejects embedded credentials, nonstandard ports, private/loopback/link-local/multicast/reserved IPv4 and IPv6 ranges, IPv4-mapped IPv6, NAT64/6to4/Teredo forms, local hostnames, and oversized/slow responses.
+- DNS resolution and connection establishment are pinned to the same previously validated address set using a custom Node lookup. Redirect targets are resolved and validated again before use.
+- Scan rate limiting ignores raw client-supplied `x-forwarded-for` unless the operator explicitly sets `AGENTIC_TRUST_PROXY=true` behind a proxy that overwrites it. The fail-closed default may rate-limit a shared proxy address rather than allowing header spoofing.
+- Website HTML is evidence data, never executable instruction input. Unicode tag, bidi-control, and zero-width characters are stripped during extraction; suspicious instruction-like patterns are labeled in the scan report.
 - Generated HTML escapes scanned copy. Generated action snapshots are JSON data modules, not executable website content.
-- No generated cross-origin write is exposed. Remote peers can read public state and request deterministic quotes only.
+- Form compilation requires explicit owner opt-in metadata. Sensitive fields, passwords/files, repeated ambiguous controls, unsupported methods, and cross-protocol endpoints fail closed into `skipped` review evidence.
+- Actions execute same-origin only. A generated bundle deployed away from the owning origin refuses to submit the scanned website's form.
+- Runtime write execution uses browser-owned confirmation. The reviewed payload includes exact action, origin, effect, and arguments before execution.
+- Cross-origin reads/quote actions in the demo intentionally use `callerOrigins:["*"]` because their data is public demo data. This is caller-side consent UX, not bridge-enforced access control for sensitive data.
 - BYOK keys stay in the reference runtime's browser-local key flow. They are not placed in manifests, network JSON, peer requests, traces, URLs, prompts, or action arguments by this project.
+- Static demo hosting now sends first-party script CSP, nosniff, referrer policy, and permissions policy. Peer composition requires broad `connect-src`/`frame-src` because the caller chooses peer origins; scripts remain first-party.
 
-Known hardening gaps for the next iteration:
+Remaining hardening gaps:
 
-- DNS resolution and connection establishment are not yet pinned to the same validated IP, so DNS rebinding/TOCTOU is not fully closed.
-- IPv6 filtering is conservative but not yet a complete canonical parser.
-- `robots.txt` and per-site authorization evidence capture are not yet implemented.
-- The scanner does not yet execute pages in a sandboxed browser, so JavaScript-only capabilities remain unsupported rather than guessed.
+- Browser fetch cannot expose every redirect hop, so the runtime implements fail-closed final-origin redirect detection rather than a second interactive consent card.
+- CSP is strong for the current first-party demos but should be tightened further if a production deployment can enumerate exact peer origins.
+- The scanner does not execute pages in a sandboxed browser, so JavaScript-only capabilities remain unsupported rather than guessed.
+- `robots.txt` and owner-authorization proof capture are not implemented.
 
-## Federated proof
+## Validation evidence
 
-The mission query asks for bakery breakfast, one hotel night, and an event for two people on 2027-03-20 under $300. The browser runtime:
+Current committed validation:
 
-1. starts in mission control;
-2. asks permission before contacting each independent peer;
-3. fetches each peer's public manifest/network only after approval;
-4. executes peer agents locally in the browser;
-5. invokes only read/quote bridge actions on each owning origin;
-6. returns grounded quotes totaling **$248**;
-7. verifies the budget with a local auditor;
-8. states that no preorder, hotel reservation, or ticket write was created.
+```bash
+npm test       # 16/16 passing
+npm run test:e2e
+```
 
-![Federated mission](screenshots/mission-flow.png)
+The browser E2E validates:
 
-## Current public demo
+- 3 explicit peer consent approvals;
+- `$248.00` visible mission total and `$52.00` budget margin;
+- no bakery preorder, hotel reservation, or event ticket created by Mission Control;
+- 3/3 write-boundary cards good and 0 bad;
+- generated owner-approved `reserve_workshop_seat` action is local-only and irreversible;
+- exact reviewed arguments reach the browser-owned confirmation step;
+- same-origin execution returns a persistent simulated write receipt;
+- no browser console errors in either flow.
 
-The repository currently has a real multi-origin public proof served through Cloudflare quick tunnels:
+Public browser validation on 2026-12-15 additionally passed:
 
-- Mission control: https://florida-removing-fat-roughly.trycloudflare.com/
-- Bakery: https://combined-long-sensors-cup.trycloudflare.com/
-- Hotel: https://challenge-tune-breath-olympics.trycloudflare.com/
-- Events: https://assignments-hosted-drunk-clause.trycloudflare.com/
-- Product platform: https://articles-limitation-her-print.trycloudflare.com/
+- all four durable Netlify origins served `/`, `agent-manifest.json`, `agent-passport.json`, and redirected `.well-known` discovery metadata with CSP/nosniff/referrer/permissions headers;
+- Mission Control completed publicly with 3 explicit consent approvals;
+- visible total was `$248.00` with the no-write boundary statement present;
+- bridge inspection showed 3/3 good and 0 bad write-boundary cards;
+- no browser console errors occurred.
 
-These are distinct HTTPS origins and the federated mission was verified end to end across them. They are session-bound temporary tunnels, not final production hosting; replace them with durable origins before submission.
+The public generated-sample proof additionally passed on 2026-12-15:
 
-Polish added after the first public proof: the product platform now uses a classic minimal neutral interface without decorative 3D homepage media or demo-showcase clutter. Demo-site artwork remains confined to the separate federation proof origins.
+- `reserve_workshop_seat` appeared in the browser action catalog as `irreversible` and `local-only`;
+- explicit reviewed arguments matched the submitted payload exactly;
+- same-origin execution returned HTTP 200 with business outcome `simulated_demo_write_recorded`;
+- Netlify Blobs persistence returned receipt `WS-8ECBEE1366`, payload-hash evidence, and `persisted: true`;
+- no personal payload fields were stored in the write receipt.
 
-Recent validation evidence:
+Public generated proof screenshot: `docs/screenshots/public-generated-sample.png`.
 
-- `npm test`: 6/6 passing.
-- Public mission flow: 3 explicit consents, quotes `$32 + $157 + $59`, visible total `$248`, `$52` under budget, no write invoked.
-- Public write-boundary inspector: all three peers verified that `create_demo_reservation` is not exposed to peer networks.
-- Bakery write flow: owner-origin confirmation produced receipt `GCB-001` with a SHA-256 payload hash.
-- Agent Passport browser verification: ECDSA P-256 self-attestation badge verified.
+Public proof screenshot: `docs/screenshots/public-federation-proof.png`.
 
 ## Local reproduction
 
 ```bash
-npm install        # no external runtime dependencies today; prepares package metadata
+npm install        # core runtime is dependency-free; @netlify/blobs is only for the public demo receipt function
 npm test
 npm run demo
 ```
@@ -114,10 +126,42 @@ For the scanner/workbench:
 npm run platform
 ```
 
-Open `http://127.0.0.1:8099/`, enter a public URL, scan, validate, edit, and export a bundle.
+Open `http://127.0.0.1:8099/`, click **Load owned sample scan**, inspect evidence, edit, validate, and export.
+
+For the generated form-to-action proof:
+
+```bash
+node bin/agentify-scan.mjs platform/public/sample-business.html \
+  --out /tmp/lumen-agentic-export \
+  --origin http://127.0.0.1:8090 \
+  --name lumen_loam_studio
+node tools/serve_site.mjs /tmp/lumen-agentic-export --port 8090
+npm run test:e2e
+```
+
+## Durable public deployment
+
+`tools/deploy-netlify.mjs` creates four distinct Netlify HTTPS origins, rebuilds the federation bundles with those exact origins, zip-deploys them, and writes `docs/public-deployment.json`:
+
+```bash
+NETLIFY_AUTH_TOKEN=... npm run deploy:netlify -- --suffix <unique-suffix>
+```
+
+The deployment script is intentionally explicit about origin selection because peer URLs are baked into the static mission network at build time. Do not deploy mission control before the final peer origins are known.
+
+The public product and conversion proof use Netlify's atomic file-digest deployment API with zipped serverless functions:
+
+```bash
+NETLIFY_AUTH_TOKEN=... npm run deploy:platform-netlify
+NETLIFY_AUTH_TOKEN=... npm run deploy:sample-netlify
+```
+
+`deploy:platform-netlify` publishes the scanner/workbench and a bundled serverless scanner API. `deploy:sample-netlify` regenerates the Lumen & Loam bundle for its exact public origin and publishes the Netlify Blobs-backed write-receipt function. Netlify manual zip deploys remove dot-directories, so both deployment paths publish `well-known/` plus a forced `/.well-known/*` redirect. Static security headers are emitted through `_headers`.
+
+Serverless deployment boundaries are explicit: public scan rate limiting is best-effort per warm function instance rather than a global distributed limiter; scan duration is bounded by Netlify function limits; the sample receipt store persists metadata only and is still simulated demo infrastructure rather than a real fulfillment backend.
 
 ## Kill/continue recommendation
 
-**Continue.** The interoperability primitive is real and demonstrable now: independent networks on separate origins cooperate with consent and without leaking private context or write authority. The differentiator is not scan novelty alone; it is the combination of evidence-based capability generation, a polished developer workbench, a real conforming browser runtime, explicit cross-origin permission boundaries, and a zero-key deterministic federation proof.
+**Continue.** The project now has a real interoperability primitive and a credible product conversion primitive: independent networks cooperate with consent, write authority remains local, scan-generated artifacts are evidence-backed, owner-approved forms can become schema-validated same-origin actions, and both unit and browser conformance proofs are committed.
 
-The project should not yet be submitted as final. It still needs durable production hosting, a real under-two-minute human video, stronger scanner hardening, and conformance review against any later spec revision before January 2027. Public multi-origin interoperability, rich write approval UX, signed passport verification, owned scan fixture, and command-palette/mobile polish are now implemented.
+The project should still not be submitted until final documentation/screenshots are reviewed against the durable origins and the human-recorded under-two-minute video is produced.

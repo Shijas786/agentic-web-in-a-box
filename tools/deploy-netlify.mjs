@@ -17,10 +17,11 @@ function usage() {
 }
 
 function parse(argv) {
-  const options = { suffix: randomBytes(3).toString("hex"), reuse: true };
+  const options = { suffix: randomBytes(3).toString("hex"), reuse: true, only: null };
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === "--suffix") options.suffix = argv[++i];
     else if (argv[i] === "--fresh") options.reuse = false;
+    else if (argv[i] === "--only") options.only = argv[++i];
     else if (argv[i] === "--help" || argv[i] === "-h") options.help = true;
     else throw new Error(`Unexpected argument: ${argv[i]}`);
   }
@@ -46,13 +47,32 @@ function run(command, args, options = {}) {
   });
 }
 
+async function findSite(name) {
+  const sites = await api("/sites?per_page=100");
+  return sites.find((site) => site.name === name) || null;
+}
+
 async function createSite(name) {
-  try {
-    return await api("/sites", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name }) });
-  } catch (error) {
-    if (!/422|taken|unique/i.test(error.message)) throw error;
-    return createSite(`${name}-${randomBytes(2).toString("hex")}`);
+  const existing = await findSite(name);
+  if (existing) {
+    console.log(`reusing existing site: ${name}`);
+    return existing;
   }
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    try {
+      return await api("/sites", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name }) });
+    } catch (error) {
+      if (/429/.test(error.message) && attempt < 4) {
+        const delay = 15000 * (attempt + 1);
+        console.log(`Netlify rate limit while creating ${name}; retrying in ${delay / 1000}s`);
+        await new Promise((resolve) => setTimeout(resolve, delay));
+        continue;
+      }
+      if (!/422|taken|unique/i.test(error.message)) throw error;
+      return createSite(`${name}-${randomBytes(2).toString("hex")}`);
+    }
+  }
+  throw new Error(`Could not create ${name}`);
 }
 
 async function zipDirectory(source, target) {
@@ -72,7 +92,7 @@ async function deployZip(site, zipFile) {
     await new Promise((resolve) => setTimeout(resolve, 1500));
     current = await api(`/deploys/${encodeURIComponent(current.id)}`);
   }
-  if (current.state !== "ready" && current.state !== "current") throw new Error(`Deploy for ${site.name} did not become ready: ${current.state}`);
+  if (!["ready", "current", "processed"].includes(current.state)) throw new Error(`Deploy for ${site.name} did not become ready: ${current.state}`);
   return current;
 }
 
@@ -110,10 +130,22 @@ async function main() {
     event: path.join(ROOT, "demo", "sites", "event"),
   };
   const deploys = {};
-  for (const key of keys) {
+  const deployKeys = options.only ? [options.only] : keys;
+  if (!deployKeys.every((key) => keys.includes(key))) throw new Error(`Unknown --only target: ${options.only}`);
+  for (const key of deployKeys) {
     const zipFile = path.join(temp, `${key}.zip`);
     await zipDirectory(folders[key], zipFile);
-    deploys[key] = await deployZip(sites[key], zipFile);
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      try {
+        deploys[key] = await deployZip(sites[key], zipFile);
+        break;
+      } catch (error) {
+        if (!/429/.test(error.message) || attempt === 3) throw error;
+        const delay = 15000 * (attempt + 1);
+        console.log(`Netlify deploy rate limit for ${key}; retrying in ${delay / 1000}s`);
+        await new Promise((resolve) => setTimeout(resolve, delay));
+      }
+    }
     console.log(`deployed ${key}: ${origins[key]}`);
   }
 
@@ -122,7 +154,7 @@ async function main() {
     provider: "netlify",
     durable: true,
     origins,
-    sites: Object.fromEntries(keys.map((key) => [key, { id: sites[key].id, name: sites[key].name, url: origins[key], deploy_id: deploys[key].id }])),
+    sites: Object.fromEntries(keys.map((key) => [key, { id: sites[key].id, name: sites[key].name, url: origins[key], deploy_id: deploys[key]?.id || null }])),
     note: "These are four independent HTTPS origins for the Open Agentic Web federation proof. Redeploy with AWIAB updates using tools/deploy-netlify.mjs; create a fresh suffix if old sites should remain untouched.",
   };
   await mkdir(path.join(ROOT, "docs"), { recursive: true });

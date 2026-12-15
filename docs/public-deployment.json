@@ -1,0 +1,54 @@
+{
+  "deployed_at": "2026-12-15T09:46:51.908Z",
+  "provider": "netlify",
+  "durable": true,
+  "origins": {
+    "hub": "https://awiab-hub-dec15.netlify.app",
+    "bakery": "https://awiab-bakery-dec15.netlify.app",
+    "hotel": "https://awiab-hotel-dec15.netlify.app",
+    "event": "https://awiab-event-dec15.netlify.app"
+  },
+  "sites": {
+    "hub": {
+      "id": "b3b73902-5b8f-4695-9ac9-f45f81899f63",
+      "name": "awiab-hub-dec15",
+      "url": "https://awiab-hub-dec15.netlify.app",
+      "deploy_id": "6b210c830a5aee74bc4bc6d4"
+    },
+    "bakery": {
+      "id": "50ab3fc0-83f9-4c9b-973f-0380593bf8d0",
+      "name": "awiab-bakery-dec15",
+      "url": "https://awiab-bakery-dec15.netlify.app",
+      "deploy_id": "6b210c85f691c27a862cc860"
+    },
+    "hotel": {
+      "id": "385d4766-3927-4a25-9c05-b6c808db3ab8",
+      "name": "awiab-hotel-dec15",
+      "url": "https://awiab-hotel-dec15.netlify.app",
+      "deploy_id": "6b210c877d18b10948f3d8ea"
+    },
+    "event": {
+      "id": "145c2b88-2609-405d-847b-7b4212e614d3",
+      "name": "awiab-event-dec15",
+      "url": "https://awiab-event-dec15.netlify.app",
+      "deploy_id": "6b210c8adce6c5d2eb6ab7e8"
+    }
+  },
+  "note": "These are four independent HTTPS origins for the Open Agentic Web federation proof. Redeploy with AWIAB updates using tools/deploy-netlify.mjs; create a fresh suffix if old sites should remain untouched.",
+  "platform": {
+    "url": "https://awiab-platform-dec15.netlify.app",
+    "site_id": "c86fe4ab-cca3-412c-9a9c-cb7d152b585f",
+    "name": "awiab-platform-dec15",
+    "deploy_id": "6b2112412b8d500beab908fa",
+    "deployed_at": "2026-12-15T10:11:20.082Z",
+    "api": "serverless scanner/workbench adapter; scan duration bounded by Netlify function limits"
+  },
+  "sampleGeneratedSite": {
+    "url": "https://awiab-sample-dec15.netlify.app",
+    "site_id": "7bf36f1a-3876-4c61-a966-155edeedabc7",
+    "name": "awiab-sample-dec15",
+    "deploy_id": "6b21127cab38b1f884dab02f",
+    "deployed_at": "2026-12-15T10:12:19.690Z",
+    "proof": "owner-approved form-to-action conversion with Netlify Blobs receipt persistence"
+  }
+}

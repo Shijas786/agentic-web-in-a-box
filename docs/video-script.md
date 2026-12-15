@@ -6,7 +6,7 @@ Target length: **105–115 seconds**. Record a real human voiceover and real scr
 
 - Browser size: 1440×1000 or 1280×800.
 - Use normal human mouse movement, not instant scripted jumps.
-- Pre-open three tabs: product platform, public mission control, public bakery.
+- Pre-open three tabs: product platform, public mission control, public bakery. Preferred durable origins are in `docs/public-deployment.json`; do not use temporary tunnels.
 - Start from a clean scan state.
 - Have the mission query copied, but paste it visibly on screen.
 - Do not show real credentials; zero-key scripted mode is enough.
@@ -22,17 +22,17 @@ Target length: **105–115 seconds**. Record a real human voiceover and real scr
 
 ### 0:12–0:32 — Scan and evidence
 
-**Visual:** Scan a suitable public website or fixture. Open the capability/evidence panel. Click one evidence-highlight button so the tree visibly reacts.
+**Visual:** Use the owned sample scan or a suitable authorized public website. Open the capability/evidence panel. Click one evidence-highlight button so the tree visibly reacts. If using the sample, point out the three owner-approved `data-agentic-action` forms.
 
 **Voiceover:**
 “The scanner does not magically claim compatibility. It builds an evidence map from real page elements, separates observed and inferred capabilities, and keeps untrusted website text isolated as data.”
 
 ### 0:32–0:46 — Generated infrastructure
 
-**Visual:** Move through network JSON, manifest, passport, and validation. Pause one beat on **passport signature verified** and validation success.
+**Visual:** Move through compiled actions, network JSON, manifest, passport, and validation. Pause one beat on **passport signature verified** and validation success.
 
 **Voiceover:**
-“It generates the public network definition, manifest, discovery metadata, browser runtime, and a signed experimental Agent Passport. The artifacts are validated before export, so this is infrastructure — not just a chatbot wrapper.”
+“It generates the public network definition, manifest, discovery metadata, browser runtime, and a signed experimental Agent Passport. Owner-approved forms become same-origin schema-validated actions; ordinary scanned forms do not. The artifacts are validated before export, so this is infrastructure — not just a chatbot wrapper.”
 
 ### 0:46–1:18 — Public four-origin federation
 
@@ -53,7 +53,7 @@ Suggested query:
 
 ### 1:34–1:52 — Write boundary proof
 
-**Visual:** Click **Inspect public bridge permissions**, showing writes absent from peer capabilities. Switch to the bakery origin, fill the reservation form, show the confirmation modal, confirm, then show the audit receipt.
+**Visual:** Click **Inspect public bridge permissions**, showing writes absent from peer capabilities. Switch to the bakery origin, fill the reservation form, show the confirmation modal, confirm, then show the audit receipt. If time remains, show the generated workshop action proof/receipt from the owned sample bundle.
 
 **Voiceover:**
 “Reads can cross origins after consent; irreversible writes cannot. The reservation write exists only on the bakery origin. The human reviews it, confirms locally, and receives an audit receipt with a payload hash. No payment or real fulfillment occurs in the demo.”

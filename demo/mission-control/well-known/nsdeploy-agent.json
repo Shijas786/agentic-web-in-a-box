@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "network": "weekend_mission_control",
+  "front_man": "weekend_concierge",
+  "url": "http://127.0.0.1:8080/weekend_mission_control",
+  "capabilities": [
+    "multi_site_planning",
+    "budget_audit",
+    "permissioned_peer_delegation"
+  ],
+  "passport": "http://127.0.0.1:8080/agent-passport.json"
+}
