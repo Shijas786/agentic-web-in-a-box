@@ -1,0 +1,36 @@
+SIMPLE READ-ALOUD NARRATION — Agentic Web in a Box (target: ~105 seconds)
+Read slowly. Short pause at the end of every line.
+
+1.  Most websites cannot talk to AI agents.
+2.  A bakery, a hotel, or an event venue has pages and forms — but no standard way for agents to use them.
+3.  Agentic Web in a Box fixes this.
+4.  It scans a normal website and turns it into an agent-ready service in minutes.
+5.  Here, I scan a sample business website.
+6.  The scanner reads the page and finds real capabilities — a consultation form, a workshop booking form, and a contact form.
+7.  Nothing is guessed. Every capability is backed by evidence from the page itself.
+8.  The platform generates standard agent-network JSON, a signed Agent Passport, and discovery metadata.
+9.  Everything is validated before export.
+10. Now the important part — safety.
+11. Only forms the website owner explicitly approves become actions.
+12. And every write action needs human confirmation first.
+13. Here, the agent reserves a workshop seat. I review the exact details, confirm, and the site returns a real receipt.
+14. Now the bigger demo.
+15. Three independent websites — a bakery, a hotel, and an event venue — cooperate on one task.
+16. I ask for a full weekend plan under three hundred dollars.
+17. Before contacting each website, the agent asks my permission. Every time.
+18. Each site answers with public quotes only.
+19. The final plan costs two hundred forty-eight dollars — inside budget.
+20. But no reservation was made across the boundary.
+21. Writes stay on the owning website. Private data never crosses. Keys never cross.
+22. This is the open agentic web — websites that agents can use, with permission, proof, and control.
+23. Thank you.
+
+Timing guide (approximate):
+Lines 1–4   → 0:00–0:20  (problem + solution)
+Lines 5–9   → 0:20–0:45  (scanner / workbench)
+Lines 10–13 → 0:45–1:05  (safety + form action proof)
+Lines 14–21 → 1:05–1:45  (federation demo)  ← if running long, read faster here; lines can be trimmed
+Lines 22–23 → 1:45–1:55  (close)
+
+If total runs over 2:00, drop lines 2 and 9 first, then shorten line 6 to:
+"The scanner finds real capabilities — consultation, booking, and contact forms."

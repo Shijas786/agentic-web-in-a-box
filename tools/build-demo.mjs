@@ -220,7 +220,6 @@ function htmlFor(site) {
       <p class="demo-note">Demo data only — no payment, email, or real-world fulfillment.</p>
       <div class="site-hero-badges"><span>public quote reads</span><span>owner-only writes</span><span>browser runtime</span></div>
     </div>
-    <video class="site-hero-art" autoplay muted loop playsinline preload="metadata" poster="assets/${site.key}-hero.webp" width="900" height="900" aria-label="${site.brand} visual world"><source src="assets/${site.key}-hero-loop.mp4" type="video/mp4"></video>
   </header>
   <main>
     <div class="layout">
@@ -475,10 +474,6 @@ async function buildSite(site) {
   await cp(path.join(SHARED, "bridge", "action-bridge.html"), path.join(dir, "bridge", "action-bridge.html"));
   await cp(path.join(SHARED, "bridge", "bridge-actions.js"), path.join(dir, "bridge", "bridge-actions.js"));
   await cp(path.join(ROOT, "runtime"), path.join(dir, "runtime"), { recursive: true });
-  await mkdir(path.join(dir, "assets"), { recursive: true });
-  for (const asset of [`${site.key}-hero.webp`, `${site.key}-hero-loop.mp4`]) {
-    await cp(path.join(SHARED, "assets", asset), path.join(dir, "assets", asset));
-  }
   const origin = DEMO_ORIGINS[site.key];
   const config = { ...site, origin };
   await writeFile(path.join(dir, "site-config.js"), `export const SITE = ${JSON.stringify(config, null, 2)};\n`);
