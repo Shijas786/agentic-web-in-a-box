@@ -41,6 +41,7 @@
           <div class="scan-options">
             <label><input id="crawl-toggle" type="checkbox" checked> shallow same-origin capability crawl</label>
             <span>SSRF-safe · read-only · prompt-injection isolated</span>
+            <button id="sample-scan" class="sample-scan-button" type="button">Load owned sample business scan</button>
           </div>
         </form>
         <div class="hero-actions">
@@ -111,7 +112,19 @@
         </div>
 
         <div id="tab-capabilities" class="tab-panel active">
-          <div class="capability-grid" id="capability-grid"></div>
+          <div class="evidence-workspace">
+            <div class="capability-grid" id="capability-grid"></div>
+            <aside class="evidence-map" aria-label="Interactive website evidence map">
+              <div class="evidence-map-header">
+                <div>
+                  <p class="eyebrow">Interactive evidence map</p>
+                  <h3>What the scanner saw</h3>
+                </div>
+                <span id="evidence-count">0 nodes</span>
+              </div>
+              <div class="evidence-tree" id="evidence-tree"></div>
+            </aside>
+          </div>
         </div>
 
         <div id="tab-editor" class="tab-panel">
@@ -175,6 +188,13 @@
           <div class="node"><span>Hotel</span><strong>stay quote</strong></div>
           <div class="node"><span>Events</span><strong>ticket quote</strong></div>
         </div>
+        <div class="live-demo-strip" aria-label="Public demo links">
+          <a href="https://mighty-status-perth-shops.trycloudflare.com/" target="_blank" rel="noreferrer"><strong>Mission control</strong><span>public coordinator origin</span></a>
+          <a href="https://sessions-pixel-benchmark-sol.trycloudflare.com/" target="_blank" rel="noreferrer"><strong>Bakery</strong><span>independent write origin</span></a>
+          <a href="https://eng-advancement-jesus-table.trycloudflare.com/" target="_blank" rel="noreferrer"><strong>Hotel</strong><span>independent write origin</span></a>
+          <a href="https://maine-crucial-confidence-hammer.trycloudflare.com/" target="_blank" rel="noreferrer"><strong>Events</strong><span>independent write origin</span></a>
+        </div>
+        <p class="demo-note">Current public demo is served through session-bound Cloudflare quick tunnels; production deployment should replace them with durable HTTPS origins.</p>
         <div class="demo-instructions">
           <h3>Run the local federation</h3>
           <code>node tools/start-demo.mjs</code>
@@ -196,6 +216,13 @@
         </div>
       </section>
     </main>
+  </div>
+  <div class="command-palette" id="command-palette" hidden>
+    <div class="command-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="command-input-row"><span>⌘K</span><input id="command-input" type="search" placeholder="Scan, validate, export, open federation…" autocomplete="off"></div>
+      <div id="command-list" class="command-list" role="listbox"></div>
+      <p class="command-hint">Enter runs · Esc closes · ↑ ↓ moves</p>
+    </div>
   </div>
 </body>
 </html>

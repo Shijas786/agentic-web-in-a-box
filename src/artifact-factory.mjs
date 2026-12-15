@@ -1,4 +1,5 @@
 import { generateDiscovery, generateManifest, generateNetwork, generatePassport, networkNameFor } from "./scanner.mjs";
+import { signPassport } from "./passport-proof.mjs";
 
 function json(value) {
   return `${JSON.stringify(value, null, 2)}\n`;
@@ -104,7 +105,7 @@ function generatedIndex(scan) {
 export function artifactBundle(scan, { origin = "http://localhost:8080", networkName = networkNameFor(scan), mock = true } = {}) {
   const network = generateNetwork(scan, networkName);
   const manifest = generateManifest(scan, networkName, { mock });
-  const passport = generatePassport({ scan, networkName, network, manifest, origin });
+  const passport = signPassport(generatePassport({ scan, networkName, network, manifest, origin }));
   const discovery = generateDiscovery(scan, networkName, origin);
   return {
     networkName,

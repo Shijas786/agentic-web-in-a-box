@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { sha256Text } from "../src/scanner.mjs";
 import { DEMO_ORIGINS, SITES } from "./build-demo.mjs";
+import { signPassport } from "../src/passport-proof.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = path.join(ROOT, "demo", "mission-control");
@@ -132,11 +133,27 @@ async function main() {
   await writeJson(path.join(DIR, `${NETWORK}.network.json`), net);
   await writeJson(path.join(DIR, "agent-manifest.json"), man);
   await writeJson(path.join(DIR, "links.json"), { version: 1, networks: { [NETWORK]: {} } });
+  const missionConfig = {
+    brand: "Weekend Mission Control",
+    networkName: NETWORK,
+    demoQuery: "Plan a two-person weekend on 2027-03-20: bakery breakfast, one hotel night, and an event. Keep the visible total under $300 and explain each site's explicit permission boundary.",
+    peers: [
+      { key: "bakery", label: "Golden Crust Bakery", origin: DEMO_ORIGINS.bakery, networkUrl: peerUrls.bakery, permission: "public catalog/quote reads after consent; preorder write stays on bakery origin" },
+      { key: "hotel", label: "Harborlight Hotel", origin: DEMO_ORIGINS.hotel, networkUrl: peerUrls.hotel, permission: "public room/quote reads after consent; reservation write stays on hotel origin" },
+      { key: "event", label: "Marrow Point Events", origin: DEMO_ORIGINS.event, networkUrl: peerUrls.event, permission: "public event/quote reads after consent; ticket write stays on event origin" },
+    ],
+    privacy: {
+      privateContext: "deny-by-default across every hop",
+      credentialRule: "BYOK keys are never sent to peer sites; zero-key scripted mode uses no external model call",
+    },
+  };
+  await writeFile(path.join(DIR, "mission-config.js"), `export const MISSION_CONFIG = ${JSON.stringify(missionConfig, null, 2)};\n`);
+
   await writeJson(path.join(DIR, "bridge", "agent-manifest.json"), { networks: [{ name: NETWORK }], actions: { version: 1, module: "./bridge-actions.js" } });
-  await writeJson(path.join(DIR, "agent-passport.json"), {
+  await writeJson(path.join(DIR, "agent-passport.json"), signPassport({
     passport_version: "agentic-web-passport/0.1-draft",
     note: "Experimental identity/permission/reputation extension, not required for MVP Profile 0.3 conformance.",
-    subject: { network: NETWORK, network_url: `${ORIGIN}/${NETWORK}`, front_agent: FRONT, origin: ORIGIN, identity: "did:web:127.0.0.1%3A8080" },
+    subject: { network: NETWORK, network_url: `${ORIGIN}/${NETWORK}`, front_agent: FRONT, origin: ORIGIN, identity: `did:web:${ORIGIN.replace(/^https?:\/\//, "").replaceAll(":", "%3A")}` },
     issuer: { name: "Agentic Web in a Box demo issuer", version: "0.1.0", self_attested: true },
     issued_at: new Date().toISOString(),
     artifact_integrity: { algorithm: "sha256", network_json_sha256: sha256Text(JSON.stringify(net)), agent_manifest_sha256: sha256Text(JSON.stringify(man)) },
@@ -151,7 +168,7 @@ async function main() {
       endorsements: [],
       revocation: { status: "active", mechanism: "remove or replace published artifacts" },
     },
-  });
+  }));
   await writeJson(path.join(DIR, ".well-known", "nsdeploy.json"), { version: 1, site: "Weekend Mission Control", manifest: `${ORIGIN}/agent-manifest.json`, networks: [NETWORK], passport: `${ORIGIN}/agent-passport.json`, updated_at: new Date().toISOString() });
   await writeJson(path.join(DIR, ".well-known", "nsdeploy-agent.json"), { version: 1, network: NETWORK, front_man: FRONT, url: `${ORIGIN}/${NETWORK}`, capabilities: ["multi_site_planning", "budget_audit", "permissioned_peer_delegation"], passport: `${ORIGIN}/agent-passport.json` });
   console.log(`Built mission control in ${DIR}`);

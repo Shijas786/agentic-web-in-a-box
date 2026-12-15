@@ -74,11 +74,50 @@ function showScanError(error) {
 
 function capabilityCard(capability) {
   const status = capability.readiness || "inferred";
-  return `<article class="capability-card">
+  return `<article class="capability-card" data-capability="${escapeHtml(capability.id)}">
     <header><h3>${escapeHtml(capability.label)}</h3><span class="status-pill status-${escapeHtml(status)}">${escapeHtml(status.replaceAll("_", " "))}</span></header>
     <p>${status === "read_only" ? "Safe to expose as a public read after artifact review." : "Candidate only: requires owner review, schema design, permission classification, and runtime mapping before execution."}</p>
     <ul class="evidence-list">${(capability.evidence || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+    <button class="evidence-focus" type="button" data-evidence-focus="${escapeHtml((capability.evidence || []).join("|"))}">Highlight source evidence</button>
   </article>`;
+}
+
+function evidenceIcon(tag) {
+  return { form: "▣", button: "●", a: "↗", input: "▭", select: "▾", textarea: "▤", h1: "H1", h2: "H2", h3: "H3" }[tag] || "◇";
+}
+
+function renderEvidenceTree(scan) {
+  const tree = $("#evidence-tree");
+  const elements = scan.elements || [];
+  $("#evidence-count").textContent = `${elements.length} nodes`;
+  if (!elements.length) {
+    tree.innerHTML = `<div class="empty-state compact"><strong>No interactive elements extracted</strong><span>The scanner still generated a read-only facts agent from title and metadata.</span></div>`;
+    return;
+  }
+  tree.innerHTML = elements.map((element, index) => {
+    const detail = element.href || element.action || element.input_type || (element.field_count ? `${element.field_count} fields` : "");
+    return `<div class="evidence-node evidence-${escapeHtml(element.tag)}" data-index="${index}">
+      <span class="evidence-icon">${escapeHtml(evidenceIcon(element.tag))}</span>
+      <div><strong>${escapeHtml(element.label || element.tag)}</strong><small>${escapeHtml(element.tag)}${detail ? ` · ${escapeHtml(detail)}` : ""}</small></div>
+    </div>`;
+  }).join("");
+}
+
+function highlightEvidence(words) {
+  const needles = String(words || "").split("|").filter(Boolean).map((word) => word.toLowerCase());
+  let matches = 0;
+  $$(".evidence-node").forEach((node) => {
+    const haystack = node.textContent.toLowerCase();
+    const hit = needles.some((word) => haystack.includes(word));
+    node.classList.toggle("evidence-hit", hit);
+    if (hit) matches += 1;
+  });
+  $$(".capability-card").forEach((card) => card.classList.remove("capability-active"));
+  const active = $$(".evidence-focus").find((button) => button.dataset.evidenceFocus === words)?.closest(".capability-card");
+  active?.classList.add("capability-active");
+  const first = $(".evidence-hit");
+  if (first) first.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  $("#evidence-count").textContent = matches ? `${matches} matching nodes` : "no direct node match";
 }
 
 function renderScanSummary(scan, elapsedMs) {
@@ -95,6 +134,49 @@ function renderScanSummary(scan, elapsedMs) {
   ].map(([value, label]) => `<div class="summary-card"><strong>${escapeHtml(value)}</strong><span>${escapeHtml(label)}</span></div>`).join("");
 }
 
+function canonicalizeJson(value) {
+  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map((entry) => canonicalizeJson(entry)).join(",")}]`;
+  return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonicalizeJson(value[key])}`).join(",")}}`;
+}
+
+function base64urlBytes(value) {
+  const padded = value.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (value.length % 4)) % 4);
+  return Uint8Array.from(atob(padded), (char) => char.charCodeAt(0));
+}
+
+async function verifyPassportProof(passport) {
+  const proof = passport?.proof;
+  if (!proof?.verificationMethod?.publicKeyJwk || !proof.signatureValue) return { ok: false, reason: "missing cryptographic proof" };
+  try {
+    const unsigned = structuredClone(passport);
+    delete unsigned.proof;
+    const key = await crypto.subtle.importKey(
+      "jwk",
+      proof.verificationMethod.publicKeyJwk,
+      { name: "ECDSA", namedCurve: "P-256" },
+      false,
+      ["verify"],
+    );
+    const payload = new TextEncoder().encode(canonicalizeJson(unsigned));
+    const signature = base64urlBytes(proof.signatureValue);
+    const ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, signature, payload);
+    return { ok, reason: ok ? "signature verified" : "signature invalid" };
+  } catch (error) {
+    return { ok: false, reason: error.message };
+  }
+}
+
+async function renderPassportProofBadge(passport) {
+  const badge = $("#passport-proof-badge");
+  if (!badge) return;
+  badge.textContent = "verifying cryptographic proof…";
+  badge.className = "proof-badge pending";
+  const result = await verifyPassportProof(passport);
+  badge.textContent = result.ok ? "passport signature verified" : `proof failed: ${result.reason}`;
+  badge.className = `proof-badge ${result.ok ? "verified" : "invalid"}`;
+}
+
 function renderPassport(passport) {
   if (!passport) {
     $("#passport").innerHTML = "<p>No passport generated.</p>";
@@ -102,7 +184,7 @@ function renderPassport(passport) {
   }
   const rows = (passport.permissions?.actions || []).map((action) => `<tr><td>${escapeHtml(action.name || action.capability)}</td><td>${escapeHtml(action.effect)}</td><td>${escapeHtml(action.approval)}</td><td>${escapeHtml(action.data_class || "public scan evidence")}</td></tr>`).join("");
   $("#passport").innerHTML = `
-    <h3>${escapeHtml(passport.subject?.network || "agent passport")}</h3>
+    <div class="passport-title-row"><h3>${escapeHtml(passport.subject?.network || "agent passport")}</h3><span id="passport-proof-badge" class="proof-badge pending">proof pending</span></div>
     <div>${escapeHtml(passport.passport_version)} · self-attested · ${escapeHtml(passport.reputation?.conformance?.profile)}</div>
     <div class="passport-grid">
       <div class="passport-box"><strong>Identity</strong><br><code>${escapeHtml(passport.subject?.identity || passport.subject?.network_url)}</code></div>
@@ -150,11 +232,14 @@ function renderWorkbench(result) {
   state.validation = result.validation;
   $("#workbench").classList.remove("hidden");
   renderScanSummary(result.scan, result.elapsedMs);
+  renderEvidenceTree(result.scan);
   $("#capability-grid").innerHTML = (result.scan.capabilities || []).map(capabilityCard).join("") || `<div class="empty-state"><strong>No capability candidates found</strong><span>The scan still generated a read-only facts agent.</span></div>`;
   setEditor("network-editor", "network-highlight", result.artifacts[`${result.networkName}.network.json`]);
   setEditor("manifest-editor", "manifest-highlight", result.artifacts["agent-manifest.json"]);
   populateVisualEditor();
-  renderPassport(JSON.parse(result.artifacts["agent-passport.json"]));
+  const passport = JSON.parse(result.artifacts["agent-passport.json"]);
+  renderPassport(passport);
+  renderPassportProofBadge(passport);
   refreshValidationBadge(result.validation);
   $("#validation-output").textContent = JSON.stringify(result.validation, null, 2);
   $("#scan-status-panel").innerHTML = `
@@ -246,6 +331,17 @@ function applyVisualEditor(event) {
 function wireUi() {
   wireEditor("network-editor", "network-highlight", "network-error");
   wireEditor("manifest-editor", "manifest-highlight", "manifest-error");
+  $("#sample-scan").addEventListener("click", async () => {
+    showProgress("owned fixture: Lumen & Loam Studio");
+    try {
+      const response = await fetch("/api/sample-scan", { method: "POST" });
+      const result = await response.json();
+      if (!result.ok) throw new Error(result.error || "Sample scan failed");
+      renderWorkbench(result);
+    } catch (error) {
+      showScanError(error.message);
+    }
+  });
   $("#scan-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const url = $("#scan-url").value.trim();
@@ -256,6 +352,10 @@ function wireUi() {
     } catch (error) {
       showScanError(error.message);
     }
+  });
+  $("#capability-grid").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-evidence-focus]");
+    if (button) highlightEvidence(button.dataset.evidenceFocus);
   });
   for (const tab of $$(".tab")) {
     tab.addEventListener("click", () => {
@@ -292,6 +392,65 @@ function wireUi() {
       scan: state.scan,
     }, null, 2));
   });
+}
+
+function wireCommandPalette() {
+  const palette = $("#command-palette");
+  const input = $("#command-input");
+  const list = $("#command-list");
+  if (!palette || !input || !list) return;
+  let selected = 0;
+  const commands = [
+    { label: "Focus website URL input", hint: "scan", run: () => { location.hash = "#top"; $("#scan-url").focus(); } },
+    { label: "Load owned sample business scan", hint: "instant demo", run: () => $("#sample-scan").click() },
+    { label: "Validate manifest and network", hint: "runtime checks", run: () => { document.querySelector('[data-tab="runtime"]')?.click(); $("#validate-button").click(); } },
+    { label: "Download artifact bundle JSON", hint: "export", run: () => $("#export-bundle").click() },
+    { label: "Copy network JSON", hint: "clipboard", run: () => document.querySelector('[data-copy="network-editor"]')?.click() },
+    { label: "Open local federation mission control", hint: "four origins", run: () => window.open("http://127.0.0.1:8080/", "_blank", "noreferrer") },
+    { label: "Jump to interactive evidence map", hint: "scanner transparency", run: () => { document.querySelector('[data-tab="capabilities"]')?.click(); $("#evidence-tree")?.scrollIntoView({ behavior: "smooth", block: "center" }); } },
+    { label: "Jump to Agent Passport", hint: "identity and permissions", run: () => { document.querySelector('[data-tab="passport"]')?.click(); $("#passport")?.scrollIntoView({ behavior: "smooth", block: "center" }); } },
+  ];
+  const visibleCommands = () => {
+    const q = input.value.trim().toLowerCase();
+    return commands.filter((command) => !q || `${command.label} ${command.hint}`.toLowerCase().includes(q));
+  };
+  function render() {
+    const visible = visibleCommands();
+    selected = Math.max(0, Math.min(selected, visible.length - 1));
+    list.innerHTML = visible.map((command, index) => `<button type="button" role="option" aria-selected="${index === selected}" class="command-item ${index === selected ? "selected" : ""}" data-command-index="${commands.indexOf(command)}"><strong>${escapeHtml(command.label)}</strong><span>${escapeHtml(command.hint)}</span></button>`).join("") || '<div class="command-empty">No command found</div>';
+  }
+  function open() {
+    palette.hidden = false;
+    input.value = "";
+    selected = 0;
+    render();
+    input.focus();
+  }
+  function close() { palette.hidden = true; }
+  document.addEventListener("keydown", (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      palette.hidden ? open() : close();
+      return;
+    }
+    if (palette.hidden) return;
+    if (event.key === "Escape") close();
+    else if (event.key === "ArrowDown") { event.preventDefault(); selected += 1; render(); }
+    else if (event.key === "ArrowUp") { event.preventDefault(); selected -= 1; render(); }
+    else if (event.key === "Enter") {
+      event.preventDefault();
+      const command = visibleCommands()[selected];
+      if (command) { close(); command.run(); }
+    }
+  });
+  input.addEventListener("input", () => { selected = 0; render(); });
+  list.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-command-index]");
+    if (!button) return;
+    close();
+    commands[Number(button.dataset.commandIndex)].run();
+  });
+  palette.addEventListener("click", (event) => { if (event.target === palette) close(); });
 }
 
 function wireVisualPolish() {
@@ -352,4 +511,5 @@ function wireVisualPolish() {
 }
 
 wireUi();
+wireCommandPalette();
 wireVisualPolish();

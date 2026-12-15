@@ -3,21 +3,21 @@
   "note": "Experimental identity/permission/reputation extension. MVP Profile 0.3 conformance does not depend on this file.",
   "subject": {
     "network": "marrow_point_events",
-    "network_url": "http://[::1]:8083/marrow_point_events",
+    "network_url": "https://maine-crucial-confidence-hammer.trycloudflare.com/marrow_point_events",
     "front_agent": "events_assistant",
-    "origin": "http://[::1]:8083",
-    "identity": "did:web:[%3A%3A1]%3A8083"
+    "origin": "https://maine-crucial-confidence-hammer.trycloudflare.com",
+    "identity": "did:web:maine-crucial-confidence-hammer.trycloudflare.com"
   },
   "issuer": {
     "name": "Agentic Web in a Box demo issuer",
     "version": "0.1.0",
     "self_attested": true
   },
-  "issued_at": "2026-12-15T01:34:10.188Z",
+  "issued_at": "2026-12-15T02:06:23.309Z",
   "artifact_integrity": {
     "algorithm": "sha256",
     "network_json_sha256": "623dc2fa2718d24bcd39cc4ff975c87570876328c67744f7c8fae2f6d2876327",
-    "agent_manifest_sha256": "74e53bd5dd0b6b942ad09ea48d22549b6f2737be0c691f6d67c20f4ccb587365"
+    "agent_manifest_sha256": "401f56b8593ee599da76678b0c904c169e8647a0f60d3e7215c6e008441b4adc"
   },
   "permissions": {
     "inference": {
@@ -74,5 +74,21 @@
       "status": "active",
       "mechanism": "remove or replace published artifacts"
     }
+  },
+  "proof": {
+    "type": "EcdsaSecp256r1Signature2026",
+    "created": "2026-12-15T02:06:23.310Z",
+    "proofPurpose": "artifact_integrity_self_attestation",
+    "verificationMethod": {
+      "type": "JsonWebKey2020",
+      "publicKeyJwk": {
+        "kty": "EC",
+        "x": "rtYqvor896BN_LP7-8NAFoVepT1Wusa07G0INug47II",
+        "y": "oSzZSthuwR5FNNfzUNooRpkDs_T2t2qLrEdMZvPW0eE",
+        "crv": "P-256"
+      }
+    },
+    "signatureValue": "kAI5GzimR9p5PnxkOrcCN2dhbjL2EqqhKzqPlforPXsDazPFdGrgt-6ofl7Z9XxkTEFUvG68YbXmGBoLoO6w3w",
+    "canonicalization": "sorted-json-keys/1"
   }
 }

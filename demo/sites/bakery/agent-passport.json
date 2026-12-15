@@ -3,21 +3,21 @@
   "note": "Experimental identity/permission/reputation extension. MVP Profile 0.3 conformance does not depend on this file.",
   "subject": {
     "network": "golden_crust_bakery",
-    "network_url": "http://localhost:8081/golden_crust_bakery",
+    "network_url": "https://sessions-pixel-benchmark-sol.trycloudflare.com/golden_crust_bakery",
     "front_agent": "bakery_assistant",
-    "origin": "http://localhost:8081",
-    "identity": "did:web:localhost%3A8081"
+    "origin": "https://sessions-pixel-benchmark-sol.trycloudflare.com",
+    "identity": "did:web:sessions-pixel-benchmark-sol.trycloudflare.com"
   },
   "issuer": {
     "name": "Agentic Web in a Box demo issuer",
     "version": "0.1.0",
     "self_attested": true
   },
-  "issued_at": "2026-12-15T01:34:10.120Z",
+  "issued_at": "2026-12-15T02:06:23.265Z",
   "artifact_integrity": {
     "algorithm": "sha256",
     "network_json_sha256": "7ee654d4416285a63172b298547007d48c412a3d972ca06c4dbc9fde891c45d3",
-    "agent_manifest_sha256": "11f4e6db436dca544e257212b7cee9846b7ba39d9213c2ea0cd58a3368402b51"
+    "agent_manifest_sha256": "0ccd9507e61ec03819159cd57acfd852e966cbb1570e94d860fb704bd67af8f2"
   },
   "permissions": {
     "inference": {
@@ -74,5 +74,21 @@
       "status": "active",
       "mechanism": "remove or replace published artifacts"
     }
+  },
+  "proof": {
+    "type": "EcdsaSecp256r1Signature2026",
+    "created": "2026-12-15T02:06:23.267Z",
+    "proofPurpose": "artifact_integrity_self_attestation",
+    "verificationMethod": {
+      "type": "JsonWebKey2020",
+      "publicKeyJwk": {
+        "kty": "EC",
+        "x": "nCVycB3qdaPROB2Yr5LtJIhpHTf_CV3jDgd9HdAQiZs",
+        "y": "pbrO8gxnZsuTKSIEUHk_y_1s2pJLItEaCRAfoE5EMzg",
+        "crv": "P-256"
+      }
+    },
+    "signatureValue": "t-4CBPkwausfcmcKzkjL-dJajp8y--ZqotBWrfOXbL6Woy0AHi1nhg8LSuwqDFLxV8Oi4Q_wq1ceGgt1yXZ-pA",
+    "canonicalization": "sorted-json-keys/1"
   }
 }

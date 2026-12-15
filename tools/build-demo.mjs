@@ -2,16 +2,22 @@ import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { sha256Text } from "../src/scanner.mjs";
+import { signPassport } from "../src/passport-proof.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SHARED = path.join(ROOT, "demo", "shared");
 const OUT = path.join(ROOT, "demo", "sites");
 
-export const DEMO_ORIGINS = {
+const DEFAULT_ORIGINS = {
   hub: "http://127.0.0.1:8080",
   bakery: "http://localhost:8081",
   hotel: "http://127.0.0.2:8082",
   event: "http://[::1]:8083",
+};
+
+export const DEMO_ORIGINS = {
+  ...DEFAULT_ORIGINS,
+  ...(process.env.AWIAB_PUBLIC_ORIGINS ? JSON.parse(process.env.AWIAB_PUBLIC_ORIGINS) : {}),
 };
 
 export const SITES = {
@@ -465,7 +471,7 @@ async function buildSite(site) {
   await writeJson(path.join(dir, `${site.networkName}.network.json`), network);
   await writeJson(path.join(dir, "agent-manifest.json"), manifest);
   await writeJson(path.join(dir, "links.json"), { version: 1, networks: {} });
-  await writeJson(path.join(dir, "agent-passport.json"), passportFor(site, origin, network, manifest));
+  await writeJson(path.join(dir, "agent-passport.json"), signPassport(passportFor(site, origin, network, manifest)));
   await writeJson(path.join(dir, ".well-known", "nsdeploy.json"), discoveryFor(site, origin));
   await writeJson(path.join(dir, ".well-known", "nsdeploy-agent.json"), {
     version: 1,
@@ -476,6 +482,17 @@ async function buildSite(site) {
     passport: `${origin}/agent-passport.json`,
   });
   await writeJson(path.join(dir, "bridge", "agent-manifest.json"), bridgeManifest(site));
+  await writeJson(path.join(dir, "bridge", "capabilities.json"), {
+    version: 1,
+    network: site.networkName,
+    exposed_to_peers: [
+      { name: "get_site_state", effect: "read", data_class: "public catalog and policies" },
+      { name: "quote_option", effect: "read", data_class: "deterministic public quote" },
+    ],
+    not_exposed_to_peers: [
+      { name: "create_demo_reservation", effect: "irreversible_write", reason: "owner-origin human confirmation required" },
+    ],
+  });
 }
 
 async function main() {

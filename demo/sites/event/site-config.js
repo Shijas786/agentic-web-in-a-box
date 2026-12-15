@@ -67,5 +67,5 @@ export const SITE = {
       ]
     }
   ],
-  "origin": "http://[::1]:8083"
+  "origin": "https://maine-crucial-confidence-hammer.trycloudflare.com"
 };

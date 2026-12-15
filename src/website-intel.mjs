@@ -81,6 +81,7 @@ export async function scanWebsite(url, { crawl = true, maxPages = 3 } = {}) {
     buttons: mergeUnique(scans.map((scan) => scan.buttons), "text").slice(0, 40),
     forms: mergeUnique(scans.map((scan) => scan.forms)).slice(0, 20),
     links: mergeUnique(scans.map((scan) => scan.links)).slice(0, 80),
+    elements: mergeUnique(scans.map((scan) => scan.elements || [])).slice(0, 160),
     contact: {
       emails: mergeUnique(scans.map((scan) => scan.contact.emails)).slice(0, 10),
       phones: mergeUnique(scans.map((scan) => scan.contact.phones)).slice(0, 10),

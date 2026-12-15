@@ -24,9 +24,9 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://localhost:8081",
-    "http://127.0.0.2:8082",
-    "http://[::1]:8083"
+    "https://sessions-pixel-benchmark-sol.trycloudflare.com",
+    "https://eng-advancement-jesus-table.trycloudflare.com",
+    "https://maine-crucial-confidence-hammer.trycloudflare.com"
   ],
   "peer_policy": {
     "mode": "closed",
@@ -59,15 +59,15 @@
     "imports": [
       {
         "reference": "bakery",
-        "url": "http://localhost:8081/golden_crust_bakery"
+        "url": "https://sessions-pixel-benchmark-sol.trycloudflare.com/golden_crust_bakery"
       },
       {
         "reference": "hotel",
-        "url": "http://127.0.0.2:8082/harborlight_hotel"
+        "url": "https://eng-advancement-jesus-table.trycloudflare.com/harborlight_hotel"
       },
       {
         "reference": "event",
-        "url": "http://[::1]:8083/marrow_point_events"
+        "url": "https://maine-crucial-confidence-hammer.trycloudflare.com/marrow_point_events"
       }
     ],
     "link_updates": {

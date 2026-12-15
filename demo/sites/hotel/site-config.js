@@ -67,5 +67,5 @@ export const SITE = {
       ]
     }
   ],
-  "origin": "http://127.0.0.2:8082"
+  "origin": "https://eng-advancement-jesus-table.trycloudflare.com"
 };

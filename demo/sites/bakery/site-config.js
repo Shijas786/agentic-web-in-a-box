@@ -67,5 +67,5 @@ export const SITE = {
       ]
     }
   ],
-  "origin": "http://localhost:8081"
+  "origin": "https://sessions-pixel-benchmark-sol.trycloudflare.com"
 };

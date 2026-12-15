@@ -2,11 +2,11 @@
   "version": 1,
   "network": "golden_crust_bakery",
   "front_man": "bakery_assistant",
-  "url": "http://localhost:8081/golden_crust_bakery",
+  "url": "https://sessions-pixel-benchmark-sol.trycloudflare.com/golden_crust_bakery",
   "capabilities": [
     "catalog",
     "quote",
     "demo_reservation"
   ],
-  "passport": "http://localhost:8081/agent-passport.json"
+  "passport": "https://sessions-pixel-benchmark-sol.trycloudflare.com/agent-passport.json"
 }

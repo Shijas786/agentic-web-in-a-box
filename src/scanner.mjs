@@ -30,9 +30,38 @@ function firstMatch(html, regex) {
   return match ? clean(match[1]) : "";
 }
 
+function interactiveElements(html) {
+  const elements = [];
+  const pattern = /<(h[1-3]|form|button|a)\b([^>]*)>([\s\S]*?)<\/\1>|<(input|select|textarea)\b([^>]*)>/gi;
+  for (const match of html.matchAll(pattern)) {
+    if (elements.length >= 140) break;
+    const paired = Boolean(match[1]);
+    const tag = (paired ? match[1] : match[4]).toLowerCase();
+    const attributes = attrs(`<${tag} ${paired ? match[2] : match[5]}>`);
+    const inner = paired ? stripMarkup(match[3] || "") : "";
+    const label = clean((tag === "form" ? (attributes.action || attributes.id || attributes.name || inner) : (inner || attributes.value || attributes.name || attributes.id || attributes.href || attributes.action)) || tag);
+    if (!label && tag !== "form") continue;
+    const element = {
+      tag,
+      label: label.slice(0, 120),
+      href: attributes.href || "",
+      action: attributes.action || "",
+      method: (attributes.method || "").toLowerCase(),
+      input_type: attributes.type || "",
+      position: match.index,
+    };
+    if (tag === "form") element.field_count = ((match[3] || "").match(/<(input|select|textarea)\b/gi) || []).length;
+    elements.push(element);
+  }
+  return elements;
+}
+
 function keywordHits(text, words) {
   const lower = text.toLowerCase();
-  return words.filter((word) => lower.includes(word));
+  return words.filter((word) => {
+    const pattern = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[\s-]+/g, "[\\s-]+");
+    return new RegExp(`\\b${pattern}\\b`, "i").test(lower);
+  });
 }
 
 export function sha256Text(text) {
@@ -95,6 +124,7 @@ export function scanHtml(html, source = "unknown") {
   const phones = [...new Set(bodyText.match(/(?:\+?1[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}/g) || [])].slice(0, 10);
 
   const capabilityRules = [
+    ["search", "Site search and content discovery", ["search", "find", "lookup", "catalog", "directory"]],
     ["lodging", "Lodging search and reservation", ["hotel", "room", "rooms", "stay", "check-in", "check in", "guest", "availability"]],
     ["event_ticketing", "Event discovery and ticketing", ["event", "ticket", "tickets", "concert", "workshop", "seat", "registration"]],
     ["food_ordering", "Menu, cart and food ordering", ["menu", "order", "cart", "bakery", "restaurant", "pizza", "pickup", "delivery"]],
@@ -103,7 +133,8 @@ export function scanHtml(html, source = "unknown") {
   ];
   const capabilities = [];
   for (const [id, label, words] of capabilityRules) {
-    const evidence = keywordHits(`${title} ${metaDescription} ${bodyText.slice(0, 20000)}`, words);
+    const elementText = `${links.map((link) => `${link.text} ${link.href}`).join(" ")} ${forms.map((form) => `${form.action} ${form.method}`).join(" ")} ${buttons.map((button) => button.text).join(" ")}`;
+    const evidence = keywordHits(`${title} ${metaDescription} ${bodyText.slice(0, 20000)} ${elementText}`, words);
     if (evidence.length) {
       const readiness = id === "contact" ? "read_only" : "candidate_requires_human_review";
       capabilities.push({ id, label, readiness, evidence: evidence.slice(0, 8) });
@@ -121,6 +152,7 @@ export function scanHtml(html, source = "unknown") {
     buttons,
     forms,
     links,
+    elements: interactiveElements(html),
     contact: { emails, phones },
     capabilities,
     limitations: [

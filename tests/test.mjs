@@ -4,6 +4,7 @@ import test from "node:test";
 import { scanHtml, generateNetwork, generateManifest } from "../src/scanner.mjs";
 import { artifactBundle } from "../src/artifact-factory.mjs";
 import { assertPublicHttpUrl } from "../src/safe-fetch.mjs";
+import { signPassport, verifyPassportProof } from "../src/passport-proof.mjs";
 import { AgentNetwork, validateNetwork } from "../runtime/kernel.js";
 
 test("scanner extracts only evidence-backed static capabilities", () => {
@@ -37,6 +38,14 @@ test("artifact factory escapes untrusted website copy in generated HTML", () => 
 test("public SSRF guard rejects loopback and non-http URLs", async () => {
   await assert.rejects(() => assertPublicHttpUrl("http://127.0.0.1:8080/"));
   await assert.rejects(() => assertPublicHttpUrl("file:///etc/passwd"));
+});
+
+test("agent passport signatures verify and fail closed after tampering", () => {
+  const passport = signPassport({ subject: { network: "signed_test" }, artifact_integrity: { network_json_sha256: "abc" } });
+  assert.equal(verifyPassportProof(passport).ok, true);
+  const tampered = structuredClone(passport);
+  tampered.subject.network = "tampered";
+  assert.equal(verifyPassportProof(tampered).ok, false);
 });
 
 test("demo peer networks pass validation", async () => {

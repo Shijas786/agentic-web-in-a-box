@@ -79,5 +79,5 @@
     "passport": "./agent-passport.json",
     "well_known": "./.well-known/nsdeploy.json"
   },
-  "origin": "http://127.0.0.2:8082"
+  "origin": "https://eng-advancement-jesus-table.trycloudflare.com"
 }

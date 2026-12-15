@@ -1,10 +1,10 @@
 {
   "version": 1,
   "site": "Marrow Point Events",
-  "manifest": "http://[::1]:8083/agent-manifest.json",
+  "manifest": "https://maine-crucial-confidence-hammer.trycloudflare.com/agent-manifest.json",
   "networks": [
     "marrow_point_events"
   ],
-  "passport": "http://[::1]:8083/agent-passport.json",
-  "updated_at": "2026-12-15T01:34:10.188Z"
+  "passport": "https://maine-crucial-confidence-hammer.trycloudflare.com/agent-passport.json",
+  "updated_at": "2026-12-15T02:06:23.310Z"
 }

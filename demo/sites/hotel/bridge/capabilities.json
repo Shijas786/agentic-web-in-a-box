@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "network": "harborlight_hotel",
+  "exposed_to_peers": [
+    {
+      "name": "get_site_state",
+      "effect": "read",
+      "data_class": "public catalog and policies"
+    },
+    {
+      "name": "quote_option",
+      "effect": "read",
+      "data_class": "deterministic public quote"
+    }
+  ],
+  "not_exposed_to_peers": [
+    {
+      "name": "create_demo_reservation",
+      "effect": "irreversible_write",
+      "reason": "owner-origin human confirmation required"
+    }
+  ]
+}

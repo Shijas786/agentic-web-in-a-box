@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { artifactBundle } from "../src/artifact-factory.mjs";
 import { scanWebsite } from "../src/website-intel.mjs";
+import { scanHtml } from "../src/scanner.mjs";
 import { AgentNetwork, validateNetwork } from "../runtime/kernel.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -72,7 +73,35 @@ function validateManifestAndNetwork({ manifest, network, networkName = "scanned_
   };
 }
 
+function requestOrigin(req) {
+  const proto = req.headers["x-forwarded-proto"] || "http";
+  const host = req.headers.host || "127.0.0.1:8099";
+  return `${proto}://${host}`;
+}
+
+async function sampleScan(req, res) {
+  const html = await readFile(path.join(PUBLIC, "sample-business.html"), "utf8");
+  const scan = scanHtml(html, "owned-fixture:lumen-and-loam");
+  scan.final_url = `${requestOrigin(req)}/sample-business.html`;
+  scan.pages = [{ url: scan.final_url, title: scan.title, depth: 0 }];
+  scan.extraction_mode = "owned_fixture";
+  scan.fixture_note = "Local owned sample business fixture; no network scan or third-party content used.";
+  const bundle = artifactBundle(scan, { origin: new URL(scan.final_url).origin });
+  send(res, 200, {
+    ok: true,
+    elapsedMs: 1,
+    scan,
+    networkName: bundle.networkName,
+    artifacts: bundle.artifacts,
+    validation: validateManifestAndNetwork({ manifest: bundle.manifest, network: bundle.network, networkName: bundle.networkName }),
+  });
+}
+
 async function handleApi(req, res, pathname) {
+  if (pathname === "/api/sample-scan" && req.method === "POST") {
+    await sampleScan(req, res);
+    return true;
+  }
   if (pathname === "/api/scan" && req.method === "POST") {
     const input = await readJson(req);
     if (!input.url || typeof input.url !== "string") return send(res, 400, { ok: false, error: "url is required." });

@@ -1,10 +1,10 @@
 {
   "version": 1,
   "site": "Harborlight Hotel",
-  "manifest": "http://127.0.0.2:8082/agent-manifest.json",
+  "manifest": "https://eng-advancement-jesus-table.trycloudflare.com/agent-manifest.json",
   "networks": [
     "harborlight_hotel"
   ],
-  "passport": "http://127.0.0.2:8082/agent-passport.json",
-  "updated_at": "2026-12-15T01:34:10.158Z"
+  "passport": "https://eng-advancement-jesus-table.trycloudflare.com/agent-passport.json",
+  "updated_at": "2026-12-15T02:06:23.291Z"
 }

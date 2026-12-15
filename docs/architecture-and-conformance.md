@@ -76,6 +76,26 @@ The mission query asks for bakery breakfast, one hotel night, and an event for t
 
 ![Federated mission](screenshots/mission-flow.png)
 
+## Current public demo
+
+The repository currently has a real multi-origin public proof served through Cloudflare quick tunnels:
+
+- Mission control: https://mighty-status-perth-shops.trycloudflare.com/
+- Bakery: https://sessions-pixel-benchmark-sol.trycloudflare.com/
+- Hotel: https://eng-advancement-jesus-table.trycloudflare.com/
+- Events: https://maine-crucial-confidence-hammer.trycloudflare.com/
+- Product platform: https://release-interval-pound-david.trycloudflare.com/
+
+These are distinct HTTPS origins and the federated mission was verified end to end across them. They are session-bound temporary tunnels, not final production hosting; replace them with durable origins before submission.
+
+Recent validation evidence:
+
+- `npm test`: 6/6 passing.
+- Public mission flow: 3 explicit consents, quotes `$32 + $157 + $59`, visible total `$248`, `$52` under budget, no write invoked.
+- Public write-boundary inspector: all three peers verified that `create_demo_reservation` is not exposed to peer networks.
+- Bakery write flow: owner-origin confirmation produced receipt `GCB-001` with a SHA-256 payload hash.
+- Agent Passport browser verification: ECDSA P-256 self-attestation badge verified.
+
 ## Local reproduction
 
 ```bash
@@ -98,4 +118,4 @@ Open `http://127.0.0.1:8099/`, enter a public URL, scan, validate, edit, and exp
 
 **Continue.** The interoperability primitive is real and demonstrable now: independent networks on separate origins cooperate with consent and without leaking private context or write authority. The differentiator is not scan novelty alone; it is the combination of evidence-based capability generation, a polished developer workbench, a real conforming browser runtime, explicit cross-origin permission boundaries, and a zero-key deterministic federation proof.
 
-The project should not yet be submitted as final. It needs public hosting, a real under-two-minute human video, richer write approval UX, stronger scanner hardening, and conformance review against any later spec revision before January 2027.
+The project should not yet be submitted as final. It still needs durable production hosting, a real under-two-minute human video, stronger scanner hardening, and conformance review against any later spec revision before January 2027. Public multi-origin interoperability, rich write approval UX, signed passport verification, owned scan fixture, and command-palette/mobile polish are now implemented.
